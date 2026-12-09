@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Career Hub — Case Study</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#2a1d16;text-decoration:none}a:hover{color:#d9541e}
+.page{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#2a1d16;background:#ffffff;width:1440px;margin:0 auto;box-sizing:border-box;min-height:100%}
+.page *,.page h1,.page h2,.page h3,.page p,.page li,.page a,.page span,.page b{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px;box-sizing:border-box}
+.nav{position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(228,224,216,.7);background:rgba(255,255,255,.45);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);box-shadow:0 8px 32px rgba(42,29,22,.06)}
+.nav-inner{max-width:1080px;margin:0 auto;padding:0 16px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px;box-sizing:border-box}
+.hprof{display:flex;align-items:center;gap:12px}
+.hprof-pic{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center top;flex-shrink:0;display:block}
+.hprof-n{font-size:16px;font-weight:600;color:#2a1d16;line-height:1.2}
+.hprof-d{font-size:14px;color:#7a716a;line-height:1.3}
+.logo{font-family:'Mrs Saint Delafield',cursive;font-size:32px;line-height:1;color:#2a1d16}
+.links{display:flex;align-items:center;gap:28px;font-size:16px}
+.links a{font-weight:400;position:relative;text-transform:lowercase}
+.links a.on{color:#d9541e}
+.links a.on::after{content:"";position:absolute;left:0;right:0;bottom:-21px;height:2px;border-radius:2px;background:#d9541e}
+.arrow-btn{width:48px;height:48px;border-radius:50%;background:#d9541e;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:64px;max-width:calc(800px + 15vw);margin:0 auto;padding:56px 16px 120px;box-sizing:border-box}
+.side{position:sticky;top:104px;align-self:start;max-height:calc(100vh - 128px);overflow-y:auto;overscroll-behavior:contain;padding:4px 8px 8px 4px;margin:-4px -8px -8px -4px;scrollbar-width:thin;scrollbar-color:#cfc8bd transparent}
+.back{display:inline-flex;align-items:center;gap:12px;padding:6px 20px 6px 6px;margin-bottom:44px;border:1px solid #cfc8bd;border-radius:999px;background:#ffffff;color:#2a1d16;font-size:17px;font-weight:600;letter-spacing:-0.01em;box-shadow:0 2px 10px rgba(42,29,22,.06);transition:background-color .35s ease,border-color .35s ease,color .35s ease,box-shadow .35s ease,transform .25s ease}
+.back-ic{width:36px;height:36px;border-radius:50%;background:#f4f1ea;display:grid;place-items:center;flex-shrink:0;transition:background-color .35s ease}
+.back-ic svg{display:block;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.back:hover{background:#2a1d16;border-color:#2a1d16;color:#ffffff;box-shadow:0 10px 24px rgba(42,29,22,.18)}
+.back:hover .back-ic{background:#d9541e}
+.back:hover .back-ic svg{transform:translateX(-3px)}
+.back:active{transform:scale(.97)}
+.back:focus-visible{outline:2px solid #d9541e;outline-offset:4px}
+.side nav{display:flex;flex-direction:column;gap:14px}
+.side nav a{position:relative;display:inline-flex;align-items:center;width:fit-content;font-size:20px;color:#7a716a;padding:2px 0;transition:color .3s ease,transform .5s cubic-bezier(.34,1.56,.64,1)}
+.side nav a::before{content:"";width:0;height:2px;border-radius:2px;background:#d9541e;margin-right:0;transition:width .4s cubic-bezier(.2,.7,.2,1),margin .4s cubic-bezier(.2,.7,.2,1)}
+.side nav a:hover::before,.side nav a.on::before{width:22px;margin-right:12px}
+.side nav a:hover{color:#2a1d16;transform:translateX(4px)}
+.side nav a.on{color:#d9541e;font-weight:600}
+.side nav a:active{transform:translate(4px,-6px) scale(.97);transition-duration:.12s}
+.side nav a:focus-visible{outline:2px solid #d9541e;outline-offset:4px;border-radius:4px}
+.side nav .phase{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d9541e;font-weight:700;margin-top:14px}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#d9541e;font-weight:700;margin:88px 0 0}
+.eyebrow + h2.sec{margin-top:12px}
+h1.title{font-size:60px;font-weight:700;letter-spacing:-0.035em;line-height:1.05;margin:0 0 24px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:48px}
+.tag{border:1px solid #cfc8bd;border-radius:999px;padding:6px 14px;font-size:15px;background:#faf8f4}
+h2.sec{font-size:40px;font-weight:700;letter-spacing:-0.03em;line-height:1.15;margin:88px 0 28px;padding:4px 0 4px 22px;border-left:4px solid #d9541e;scroll-margin-top:40px}
+h3{font-size:24px;font-weight:600;letter-spacing:-0.01em;margin:40px 0 14px}
+p,li{font-size:19px;line-height:1.7;color:#2a1d16;margin:0 0 18px}
+.lead{font-size:22px;line-height:1.6;font-style:italic;color:#3a332d;margin:0 0 24px;padding:4px 0 4px 22px;border-left:3px solid #cfc8bd}
+ul.plain{padding-left:22px;margin:0 0 18px}
+ul.plain li{margin-bottom:14px;padding-left:4px}
+ul.plain li::marker{color:#d9541e}
+ul.plain li b{color:#2a1d16;font-weight:700}
+ol.plain{padding-left:22px;margin:0 0 18px}
+ol.plain li{margin-bottom:14px;padding-left:4px}
+ol.plain li::marker{color:#d9541e;font-weight:700}
+.steps{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:32px 0 12px}
+.steps::before{content:"";position:absolute;left:8%;right:8%;top:43px;height:2px;border-radius:2px;background:linear-gradient(90deg,#f2c9ae,#d9541e,#f2c9ae);z-index:0}
+.step{position:relative;z-index:1;border:1px solid #e4e0d8;border-radius:18px;padding:22px 16px 22px;background:#ffffff;box-shadow:0 10px 24px rgba(42,29,22,.06);transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.step:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(42,29,22,.1);border-color:#f2c9ae}
+.step .dot{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fdeee5;color:#d9541e;font-size:15px;font-weight:700;margin-bottom:16px;box-shadow:0 0 0 6px #ffffff}
+.step .mode{display:block;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7a716a;margin-bottom:6px}
+.step span{display:block;font-size:17px;font-weight:600;line-height:1.3}
+.dd-cap{font-size:15px;color:#7a716a;margin:0 0 28px}
+.quote-box{border-left:3px solid #d9541e;padding:6px 0 6px 22px;margin:28px 0}
+.quote-box p{font-size:22px;line-height:1.5;color:#2a1d16;margin:0 0 8px}
+.quote-box span{font-size:16px;color:#6b635c}
+.hl{background:#fdeee5;color:#d9541e;padding:14px 22px;border-radius:14px;font-size:19px;line-height:1.6;margin:24px 0}
+.ph{border:1.5px dashed #cfc8bd;border-radius:18px;background:repeating-linear-gradient(135deg,#faf8f4 0 12px,#f4f1ea 12px 24px);height:260px;display:flex;align-items:flex-end;padding:18px;box-sizing:border-box;margin:28px 0 8px}
+.ph span{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#6b635c}
+.cap{font-size:15px;color:#7a716a;margin:0 0 28px}
+.persona{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0}
+.card{border:1px solid #e4e0d8;border-radius:16px;padding:20px 22px;background:#ffffff;transition:transform .35s ease,box-shadow .35s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(42,29,22,.1)}
+.card b{display:block;font-size:19px;margin-bottom:6px}
+.card p{font-size:17px;margin:0;color:#5d5650}
+.outcomes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0}
+.oc{border:1px solid #e4e0d8;border-radius:18px;padding:26px 26px 24px;background:#ffffff;box-shadow:0 10px 30px rgba(42,29,22,.05)}
+.oc .num{display:flex;align-items:center;gap:10px;font-size:52px;font-weight:700;letter-spacing:-0.03em;line-height:1;color:#2a1d16}
+.oc .num svg{flex-shrink:0}
+.oc .k{font-size:19px;font-weight:600;margin:12px 0 8px}
+.oc p{font-size:17px;line-height:1.55;color:#5d5650;margin:0}
+.thanks{margin-top:88px;padding-top:40px;border-top:1px solid #e4e0d8}
+.inline-img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid #e4e0d8;margin:28px 0 8px;box-shadow:0 12px 30px rgba(42,29,22,.08)}
+.hero-img{width:100%;height:auto;display:block;border-radius:20px;border:1px solid #e4e0d8;margin:0 0 56px;box-shadow:0 18px 40px rgba(42,29,22,.12)}
+.thanks p{font-size:19px;color:#5d5650}
+@media (max-width:820px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:24px}
+  .side{position:static;max-height:none;overflow:visible;padding:0;margin:0}
+  .side nav{flex-direction:row;flex-wrap:wrap;gap:10px 16px}
+  .side nav a{font-size:16px}
+  .side nav a::before{display:none}
+  h1.title{font-size:40px}
+  h2.sec{font-size:30px}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .steps::before{display:none}
+  .persona,.outcomes{grid-template-columns:minmax(0,1fr)}
+  .links{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+[id]{scroll-margin-top:40px}
+@keyframes secIn{from{opacity:0}to{opacity:1}}
+@supports (animation-timeline:view()){
+  h2.sec{animation:secIn linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+}
+.thanks-h{font-size:24px;font-weight:700;letter-spacing:-0.01em;margin:0 0 12px}
+.thanks-a{color:#d9541e}
+.thanks-a:hover{color:#2a1d16}
+.site-foot{background:linear-gradient(180deg,#ffffff 0%,#fff3c2 50%,#f6c15a 80%,#e9702c 100%);padding:56px 16px 48px;margin-top:80px}
+.site-foot-in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:15px;color:#ffffff;opacity:.5}
+.site-foot-in a{color:#ffffff;text-decoration:underline}
+.cta-band{margin-top:0;width:100%;box-sizing:border-box;position:relative;padding:80px 0 40px;background:linear-gradient(180deg,#ffffff 0%,#fff3c2 40%,#f6c15a 62%,#e9702c 88%,#d9541e 100%);overflow:hidden}
+.qbubble{width:76px;height:76px;border-radius:50%;background:#d9541e;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:32px}
+.qbubble i{display:block;width:8px;height:24px;background:#ffffff;border-radius:4px}
+.cta-h{font-size:52px;font-weight:700;letter-spacing:-0.045em;line-height:1;margin:0 0 56px}
+.contacts{display:flex;flex-wrap:wrap;gap:14px}
+.contacts .cpill{display:inline-flex;align-items:center;gap:10px;background:#fdf1e4;border:1px solid #f2d9c3;border-radius:999px;padding:18px 26px;font-size:19px;text-decoration:none;color:#2a1d16;transition:transform .3s ease}
+.contacts .cpill:hover{transform:translateY(-2px)}
+.contacts .cpill svg{width:18px;height:18px;flex-shrink:0}
+.cta-band .foot{margin-top:96px;border-top:1px solid #f0c9a6;padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:16px;color:#ffffff;opacity:.5}
+.cta-band .foot a{color:#ffffff;text-decoration:underline}
+</style>
+</helmet>
+
+<div class="page">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="hprof"><img class="hprof-pic" src="images/hero.png" alt="Pankaj Pawar"><div><div class="hprof-n">Pankaj Pawar</div><div class="hprof-d">UX Design Manager</div></div></div>
+    <div class="links">
+      <a href="Main.dc.html">Home</a>
+      <a class="on" href="CaseStudy.dc.html">Project</a>
+      <a href="AboutMe.dc.html">Artistic Nook</a>
+      <style>a.resume-cta:hover{background:#2a1d16!important;color:#ffffff!important}</style><a class="resume-cta" href="https://github.com/pankkaj14/pankkaj14.github.io/raw/main/resume/Pankaj_Pawar-UX_UI_Manager.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid #2a1d16;border-radius:999px;background:transparent;color:#2a1d16;font-size:14px;line-height:1;font-weight:500;text-transform:lowercase;transition:background .3s ease,color .3s ease"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>resume</a>
+    </div>
+  </div>
+</nav>
+
+<div class="layout">
+
+  <aside class="side">
+    <a class="back" href="Main.dc.html">
+      <span class="back-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+      Back
+    </a>
+    <nav>
+      <a class="{{ cOverview }}" href="#overview" onClick="{{ goOverview }}">Overview</a>
+      <a class="{{ cProblem }}" href="#problem" onClick="{{ goProblem }}">Problem</a>
+      <span class="phase">Discover</span>
+      <a class="{{ cResearch }}" href="#research" onClick="{{ goResearch }}">Research</a>
+      <span class="phase">Define</span>
+      <a class="{{ cDecisions }}" href="#decisions" onClick="{{ goDecisions }}">POV &amp; HMW</a>
+      <span class="phase">Develop</span>
+      <a class="{{ cSolution }}" href="#solution" onClick="{{ goSolution }}">Prototype</a>
+      <a class="{{ cScalability }}" href="#scalability" onClick="{{ goScalability }}">MVP &amp; V2.0</a>
+      <span class="phase">Deliver</span>
+      <a class="{{ cImpact }}" href="#impact" onClick="{{ goImpact }}">Impact</a>
+      <a class="{{ cReflection }}" href="#reflection" onClick="{{ goReflection }}">Reflection</a>
+    </nav>
+  </aside>
+
+  <main>
+    <h1 class="title">Career Hub: a unified career guidance platform for Brainwonders</h1>
+    <div class="meta">
+      <span class="tag">Brainwonders</span>
+      <span class="tag">Web &amp; mobile</span>
+      <span class="tag">Career guidance</span>
+      <span class="tag">Lead UX/UI Designer</span>
+    </div>
+    <img class="hero-img" src="images/case-studies/hero_image.webp" alt="Career Hub web and mobile screens">
+
+    <h2 class="sec" id="overview">Overview</h2>
+    <ul class="plain">
+      <li>The Career Hub is a comprehensive resource designed to assist parents, school and college students, in making informed decisions about their education and career paths.</li>
+    <li>It provides detailed information on colleges, careers, and courses, ensuring that users can take the next best step in their professional journey.</li>
+    <li>Additionally, the Career Hub supports Brainwonders’ in-house counsellors and franchise business owners by streamlining processes and enhancing the efficiency of career guidance services.</li>
+    <li>This platform aims to simplify the journey towards achieving academic and professional goals, offering tailored insights and expert advice for every stage of the career planning process.</li>
+    </ul>
+
+    <h2 class="sec" id="problem">Problem</h2>
+    <p>Brainwonders faces the challenge of bridging the gap between students, parents, and career counsellors by providing a seamless, data-driven career guidance experience.</p>
+    <div class="hl">The lack of a unified platform leads to inefficient decision-making, limited access to personalised insights, and operational inefficiencies for counsellors and franchise owners.</div>
+    <p>The Career Hub aims to streamline career planning by integrating expert recommendations, enhancing user engagement, and improving business scalability through an intuitive, centralised platform that optimises the career counselling process.</p>
+    <h3>Double Diamond process</h3>
+    <div class="steps">
+      <div class="step"><b class="dot">01</b><i class="mode">Diverge</i><span>Discover</span></div>
+      <div class="step"><b class="dot">02</b><i class="mode">Converge</i><span>Define</span></div>
+      <div class="step"><b class="dot">03</b><i class="mode">Diverge</i><span>Develop</span></div>
+      <div class="step"><b class="dot">04</b><i class="mode">Converge</i><span>Deliver</span></div>
+      <div class="step"><b class="dot">05</b><i class="mode">Validate</i><span>Test &amp; validate</span></div>
+    </div>
+    <p class="dd-cap">Double Diamond: explore widely, then focus on the right problem and solution.</p>
+
+    <p class="eyebrow">Phase 1 · Discover</p>
+    <h2 class="sec" id="research">Research</h2>
+    <h3>Secondary research</h3>
+    <p>We conducted secondary research to understand the career counselling domain: how it functions, its operational models, and user needs. We also performed a competitive analysis to identify market trends, user expectations, and potential gaps.</p>
+    <img class="inline-img" src="images/case-studies/Competitive_analysis.webp" alt="Competitive analysis of career guidance competitors">
+    <p class="cap">Competitive analysis</p>
+
+    <h3>Primary research (B2C)</h3>
+    <p>To understand the B2C business model, we used the 5W framework (Who, What, Where, When, Why). This user-centred approach gave us insight into customer journeys and engagement patterns.</p>
+    <p>We also analysed the franchise business to understand its operational structure and control, and to evaluate Brainwonders’ influence over it so the experience stayed aligned with brand consistency.</p>
+
+    <img class="inline-img" src="images/case-studies/Career_Hub_FAQ.webp" alt="Career Hub FAQ questions and answers by question type">
+    <p class="cap">Career Hub FAQ: questions and answers by question type</p>
+
+    <h3>User research (qualitative and quantitative)</h3>
+    <p>We crafted diverse B2C user personas and scheduled 30 interviews across varied demographics to map mental models. The research was structured around four objectives:</p>
+    <ul class="plain">
+      <li><b>Awareness of career counselling:</b> familiarity with and perceptions of the service.</li>
+      <li><b>The career decision-making journey:</b> factors, influences and challenges in career decisions.</li>
+      <li><b>The role of colleges and courses:</b> how institutions and chosen courses shape career paths.</li>
+      <li><b>Experience with career counselling:</b> expectations, pain points and satisfaction.</li>
+    </ul>
+    <p>Qualitative research was followed by a quantitative survey to validate the findings and gather measurable insights.</p>
+    <img class="inline-img" src="images/case-studies/questionnaire_qualitative.webp" alt="Qualitative research questionnaire questions by research goal">
+    <p class="cap">Qualitative research questionnaire</p>
+
+    <img class="inline-img" src="images/case-studies/questionnaire_closed_ended.webp" alt="Quantitative survey questionnaire: closed-ended questions and options">
+    <p class="cap">Quantitative survey questionnaire: closed-ended questions</p>
+
+    <h3>Synthesis and mapping</h3>
+    <p>After conducting both qualitative and quantitative research, we proceeded with data synthesis and mapping to extract valuable insights. We leveraged various UX mapping techniques, including:</p>
+    <ul class="plain">
+      <li><b>Affinity Mapping:</b> to identify common themes and patterns from user feedback.</li>
+      <li><b>Empathy Mapping:</b> to gain a deeper understanding of users’ thoughts, feelings, and pain points.</li>
+      <li><b>User Personas:</b> to represent diverse user segments based on our research findings.</li>
+      
+      
+    </ul>
+
+    <h3>Affinity mapping</h3>
+    <p>From the 30 user interviews, we synthesized the data and distilled it into five distinct user personas that represent diverse segments of our target audience. To organize and extract meaningful insights, we created an affinity map, clustering all the unique observations and feedback gathered from users. This approach helped us identify key themes, pain points, and behavioral patterns, ensuring a user-centered and data-driven foundation for our design decisions.</p>
+    <img class="inline-img" src="images/case-studies/affinity_mapping.webp" alt="Affinity mapping clustering user feedback into themes">
+    <p class="cap">Affinity mapping</p>
+    <h3>Empathy mapping</h3>
+    <p>We then translated these insights into empathy maps to gain a deeper understanding of user behaviour, emotions, and pain points. By mapping what users say, think, feel, and do, we identified key motivations, challenges, and unmet needs.</p>
+    <img class="inline-img" src="images/case-studies/empathy_mapping.webp" alt="Empathy maps for two B2C personas: says, thinks, does, feels, pain and gain">
+    <p class="cap">Empathy mapping</p>
+
+    <h3>Research for counsellors</h3>
+    <p>We used the same approach for career counsellors, through field studies and contextual inquiries. A mind map of their workflow, pain points and opportunities helped us address both user and counsellor needs.</p>
+    <img class="inline-img" src="images/case-studies/mind_mapping.webp" alt="Mind map of a career counsellor's business, counselling and client management workflow">
+    <p class="cap">Mind mapping for counsellors</p>
+
+    <p class="eyebrow">Phase 2 · Define</p>
+    <h2 class="sec" id="decisions">2. Define &amp; Ideate</h2>
+    <h3>POV &amp; HMW Methods</h3>
+    <p>We formulated problem statements using the POV method based on mapped insights and applied the HMW approach to explore solutions. These POVs were shared with in-house counselors to understand their solutions, ensuring a seamless web and mobile experience aligned with user needs.</p>
+    
+    <img class="inline-img" src="images/case-studies/POV.webp" alt="Table of POV statements, How Might We questions and solutions for each persona">
+    <p class="cap">POV, HMW and solution table</p>
+
+    <p class="lead">How might we help Jitendra gain confidence in his career choices while minimizing the fear of wasting his parents’ money?</p>
+    <p>We can offer Jitendra <b>personalized career guidance through the DMIT test</b>, helping him explore different career paths and make informed, confident decisions. Additionally, we can provide a <b>curated list of colleges and courses</b> that offer scholarships or have low tuition fees, ensuring he can pursue his education without financial stress.</p>
+
+    <p class="lead">How might we provide Jitendra with diverse career exposure and decision-making support while addressing his fear of wasting his parents’ money?</p>
+    <p>Provide an interactive <b>career list mapped to his DMIT report</b>, giving him a holistic view of <b>career pursuits and the activities or actions needed to reach them</b>.</p>
+
+    <p class="lead">How might we offer Sayali structured comparisons and insights to help her confidently evaluate CA, CS, and MBA?</p>
+    <p>We can provide in-depth insights into various <b>career options, including what each career entails, typical job profiles, and the necessary career paths to follow</b>. Additionally, we’ll assess how Sayali’s current personality and skills align with each option, empowering her to make the right career decision with clarity and confidence.</p>
+
+    <p class="lead">How might we assist Prashant in balancing college reputation and branch preference to align with his long-term career goals?</p>
+    <p>We can provide an insight through a <b>DMIT/Aptitude test</b>, which will clarify his struggle between college reputation and branch. A DMIT report will give him a <b>clear picture of branch selection, easing the decision-making process</b> for the college he wants to choose.</p>
+
+    <p>We have applied a similar approach to UX research for counsellors, mapping the key insights to generate HMW (How Might We) statements for further exploration.</p>
+
+    <div class="persona">
+      <div class="card"><b>Jitendra</b><p>Needs confidence in his career choice without wasting his parents’ money. Solution: personalised guidance through the DMIT test and a curated list of low-fee or scholarship colleges.</p></div>
+      <div class="card"><b>Sayali</b><p>Needs structured comparisons to evaluate CA, CS and MBA. Solution: insight into each career, typical job profiles and how her skills align with each option.</p></div>
+      <div class="card"><b>Prashant</b><p>Balances college reputation against branch preference. Solution: a DMIT or aptitude report that clarifies branch choice.</p></div>
+      <div class="card"><b>Namrata (counsellor)</b><p>Spends too long compiling options after each session. Solution: integrated career and college listings, easy access to DMIT reports and automated retention reminders.</p></div>
+    </div>
+    <ol class="plain">
+      <li>HMW <b>create an integrated platform that provides comprehensive career listings and detailed career &amp; college information</b> to help Namrata reduce the time spent manually compiling options after each counseling session?</li>
+    <li>HMW <b>design a system that enables easy access to users’ DMIT reports and automates customer retention reminders</b> so Namrata can efficiently track users and engage them over time?</li>
+    <li>HMW <b>develop an efficient solution to map recommended careers based on assessment results</b> to eliminate the time-consuming and inefficient manual curation of career and college lists?</li>
+    </ol>
+
+    <p>After setting these HMW statements, we reached the conclusion of creating the following solutions:</p>
+
+    <h3>Career Guidance Ecosystem: Web &amp; Mobile Solutions</h3>
+    <ol class="plain">
+      <li><b>Comprehensive Career Exploration Platform (Web &amp; Mobile):</b> a dedicated platform for students, professionals, and parents to explore career pathways, browse a curated list of colleges and courses, and make informed career decisions. It will also enable BW to offer various assessment tests, serving as a key customer acquisition tool and boosting conversions.</li>
+      <li><b>Personalised Career Companion App (Mobile):</b> a mobile application for students, professionals, and parents to access their assessment tests and reports anytime, anywhere. Based on their results, users can explore personalised career, course, and college recommendations. The app also features a seamless connection to dedicated career counsellors, allowing users to book consultations or discover other expert advisors.</li>
+      <li><b>Counsellor Web Portal:</b> a web-based dashboard for career counsellors to manage clients efficiently. Counsellors can add new customers, view digital reports, and generate tailored recommendations for careers, courses, and colleges based on assessment results.</li>
+    </ol>
+
+    <p class="eyebrow">Phase 3 · Develop</p>
+    <h2 class="sec" id="solution">3. Prototype</h2>
+    <p>To design the Career Hub web and mobile portal, we began with Information Architecture (IA) to map out the content structure for each page and section. We also created user flows for both web and mobile applications, tailored to different user personas.</p>
+    <p>Our initial ideation involved paper sketches and wall doodles, allowing us to refine key information and interactions. We then transitioned to low-fidelity (lo-fi) wireframes and developed an interactive prototype.</p>
+    <p class="lead">Note: due to the loss of an old system, some of the early wireframes and ideation materials were not preserved.</p>
+    <p>After finalising the typography and colour scheme, we moved on to crafting the high-fidelity (hi-fi) UI designs, ensuring a visually appealing and user-friendly experience.</p>
+
+    <h3 id="scalability">MVP and Version 2.0</h3>
+    <p>In the first version (MVP), our primary focus was on optimising interactions, user flows, and navigation, ensuring a seamless and intuitive experience. Visual aesthetics took a backseat in this phase.</p>
+    <p>In the second version, we enhanced the overall UI by establishing a centralised design system, ensuring visual consistency and cohesion across all the different touchpoints we worked on.</p>
+
+    <img class="inline-img" src="images/case-studies/career_webui_2.webp" alt="Career Hub career search page with filters and career listings">
+    <p class="cap">Career search page with filters and career listings</p>
+    <img class="inline-img" src="images/case-studies/Career_web_ui1.webp" alt="Career Hub careers available page with industry filters and career cards">
+    <p class="cap">Careers available page with industry filters and career cards</p>
+
+    <p>Based on qualitative and quantitative research, we identified “Industry” as the primary driver in user search behaviour, with “Stream” as the secondary factor.</p>
+    <p>We leveraged this insight to structure our filter hierarchy, placing industry first followed by stream — a design choice supported by the <a href="https://lawsofux.com/serial-position-effect/" target="_blank" rel="noopener" style="color:#d9541e;text-decoration:underline">Serial Position Effect</a>, which recognizes that users best remember items at the beginning and end of a sequence.</p>
+    <img class="inline-img" src="images/case-studies/Key_filters.webp" alt="Career exploration key filters for decision making with percentage weights">
+    <p class="cap">Career exploration: key filters for decision making</p>
+
+    <p>We organized filter categories alphabetically, applying <a href="https://lawsofux.com/jakobs-law/" target="_blank" rel="noopener" style="color:#d9541e;text-decoration:underline">Jakob’s Law</a> (users expect familiar patterns) and <a href="https://lawsofux.com/cognitive-load/" target="_blank" rel="noopener" style="color:#d9541e;text-decoration:underline">Cognitive Load Theory</a> (reducing mental effort through intuitive ordering). This evidence-based approach creates predictable information flows, enhancing findability and scalability while delivering a more intuitive filtering experience aligned with natural user behaviours.</p>
+    <img class="inline-img" src="images/case-studies/careerhub_pages.webp" alt="Career Hub page layouts for career, course, college and exam pages">
+    <p class="cap">Career Hub page layouts: career, course, college and exam pages</p>
+
+    <h3>Mobile Wireframes</h3>
+    <p>The website and platform were primarily designed for B2B businesses, with a potential use case in career guidance. However, since 90% of users were active on mobile, the key focus shifted to developing a mobile application to enhance customer engagement and raise awareness about the DMIT test — ultimately driving customer acquisition.</p>
+    <p>To improve user experience, we minimised <a href="https://lawsofux.com/cognitive-load/" target="_blank" rel="noopener" style="color:#d9541e;text-decoration:underline">Cognitive Load</a> and simplified decision-making, ensuring seamless access to key features like viewing reports, sharing results, and exploring career paths.</p>
+    <p>Applying <a href="https://lawsofux.com/jakobs-law/" target="_blank" rel="noopener" style="color:#d9541e;text-decoration:underline">Jakob’s Law</a>, we designed the app to function similarly to familiar platforms, enhancing usability and reducing the learning curve. Additionally, <a href="https://lawsofux.com/fittss-law/" target="_blank" rel="noopener" style="color:#d9541e;text-decoration:underline">Fitts’s Law</a> guided the placement of important actions — such as accessing and sharing reports — within easy reach, improving efficiency.</p>
+    <img class="inline-img" src="images/case-studies/mobile_wireframes.webp" alt="Mobile application wireframes: list, details, home, reports, counsellor and search screens">
+    <p class="cap">Mobile application wireframes</p>
+
+    <h3>Mobile UI Screens</h3>
+    <img class="inline-img" style="margin:20px 0 8px" src="images/case-studies/mobile_ui_01.webp" alt="Login and registration screens">
+    
+    <img class="inline-img" style="margin:20px 0 8px" src="images/case-studies/mobile_ui_02.webp" alt="List pages for careers, colleges, courses, tests and industries">
+    
+    <img class="inline-img" style="margin:20px 0 8px" src="images/case-studies/mobile_ui_03.webp" alt="Sort and filter options">
+    
+    <img class="inline-img" style="margin:20px 0 8px" src="images/case-studies/mobile_ui_04.webp" alt="Detail screens for careers, tests, courses, colleges and exams">
+    
+    <img class="inline-img" style="margin:20px 0 8px" src="images/case-studies/mobile_ui_05.webp" alt="Home and insights screens">
+    
+
+    <p>Based on these insights, we shaped three solutions for the career guidance ecosystem:</p>
+    <ul class="plain">
+      <li><b>Comprehensive Career Exploration Platform (web and mobile):</b> a place for students, professionals and parents to explore career pathways, browse colleges and courses, and take assessments, which also becomes a key customer acquisition tool.</li>
+      <li><b>Personalised Career Companion App (mobile):</b> access to assessments and reports anytime, with career, course and college recommendations and a route to book counsellors.</li>
+      <li><b>Counsellor Web Portal:</b> a dashboard for counsellors to add customers, view digital reports and generate tailored recommendations.</li>
+    </ul>
+
+
+
+    <p class="eyebrow">Phase 4 · Deliver</p>
+    <h2 class="sec" id="impact">Impact</h2>
+    <p class="lead">Key accomplishments from the launch of the Career Hub:</p>
+    <div class="outcomes">
+      <div class="oc">
+        <div class="num">80%<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2b7046" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+        <div class="k">Increase in user acquisition</div>
+        <p>The “Report Tracking” MVP feature, for both B2C and B2B users, grew acquisition that previously relied solely on the career assessment test.</p>
+      </div>
+      <div class="oc">
+        <div class="num">3x<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2b7046" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div>
+        <div class="k">Increase in user engagement</div>
+        <p>College and course listings, tailored to career paths, let users mark favourites and build prioritised lists, boosting acquisition even without counselling or assessments.</p>
+      </div>
+      <div class="oc">
+        <div class="num">5x<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2b7046" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div>
+        <div class="k">Increase in user retention</div>
+        <p>The “Activity Tracker” let users monitor progress with counsellor guidance, which doubled the number of counselling sessions and significantly boosted Brainwonders’ business.</p>
+      </div>
+      <div class="oc">
+        <div class="num">50%<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2b7046" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div>
+        <div class="k">Growth in B2B counsellors</div>
+        <p>Report mapping, career mapping, activity tracking and online counsellor management under a SaaS model drove 50% growth in Brainwonders’ business.</p>
+      </div>
+    </div>
+
+    <h2 class="sec" id="reflection">Reflection</h2>
+    <div class="quote-box">
+      <p>“If I had an hour to solve a problem, I’d spend 55 minutes thinking about the problem and five minutes thinking about solutions.”</p>
+      <span>— Albert Einstein</span>
+    </div>
+    <p>Thank you for reviewing my Brainwonders Tech Education case study. I would appreciate any feedback you might have, and I welcome your thoughts with open arms.</p>
+
+    <div class="thanks">
+      <h3 class="thanks-h">Follow my creative journey!</h3>
+      <p>Connect with me on Instagram <a class="thanks-a" href="https://www.instagram.com/uxgiggles" target="_blank" rel="noopener">@uxgiggles</a> or LinkedIn <a class="thanks-a" href="https://www.linkedin.com/in/pankkaj-pawar-5a6ba18a/" target="_blank" rel="noopener">Pankaj Pawar</a> for more design inspiration.</p>
+    </div>
+  </main>
+
+</div>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div class="qbubble" aria-hidden="true"><i></i><i></i></div>
+    <h2 class="cta-h">Let’s build something.</h2>
+    <div class="contacts">
+      <a class="cpill" href="mailto:pankkajpawar1412@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M2 6.2V19a2 2 0 0 0 2 2h2.5V9.6L2 6.2z"/><path fill="#4285F4" d="M22 6.2V19a2 2 0 0 1-2 2h-2.5V9.6L22 6.2z"/><path fill="#34A853" d="M4.5 9.6V21h2.5V11.2l5 3.9 5-3.9V21h2.5V9.6L12 15.1z"/><path fill="#EA4335" d="M2 6.2l10 7.6 10-7.6V5.5A1.5 1.5 0 0 0 20.5 4h-17A1.5 1.5 0 0 0 2 5.5z"/><path fill="#FBBC04" d="M2 6.2v.4l2.5 1.9V6.2zM22 6.2v.4l-2.5 1.9V6.2z"/></svg>pankkajpawar1412@gmail.com</a>
+      <a class="cpill" href="tel:+918655141290"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#34A853"/><path fill="#ffffff" d="M8.6 6.4l1.6-.4 1.1 2.7-1.4 1.3a7.5 7.5 0 0 0 3.4 3.4l1.3-1.4 2.7 1.1-.4 1.6c-.3 1-1.3 1.5-2.3 1.2A10.5 10.5 0 0 1 7.4 8.7c-.3-1 .2-2 1.2-2.3z"/></svg>8655 141290</a>
+      <a class="cpill" href="https://www.linkedin.com/in/pankkaj-pawar-5a6ba18a/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="#0A66C2"/><g fill="#ffffff"><rect x="5.5" y="9.5" width="2.8" height="9"/><circle cx="6.9" cy="6.6" r="1.6"/><path d="M10.5 9.5h2.7v1.3c.4-.8 1.4-1.5 2.9-1.5 3 0 3.6 2 3.6 4.5v4.7h-2.8v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.3h-2.6z"/></g></svg>LinkedIn</a>
+      <a class="cpill" href="https://www.instagram.com/uxgiggles" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igA" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FDB443"/><stop offset=".5" stop-color="#E1306C"/><stop offset="1" stop-color="#833AB4"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="url(#igA)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="url(#igA)" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="url(#igA)"/></svg>@uxgiggles</a>
+      <a class="cpill" href="https://www.instagram.com/befikaar_kalakkar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igB" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FDB443"/><stop offset=".5" stop-color="#E1306C"/><stop offset="1" stop-color="#833AB4"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="url(#igB)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="url(#igB)" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="url(#igB)"/></svg>@befikaar_kalakkar</a>
+      <a class="cpill" href="https://www.instagram.com/purvapankh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igC" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FDB443"/><stop offset=".5" stop-color="#E1306C"/><stop offset="1" stop-color="#833AB4"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="url(#igC)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="url(#igC)" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="url(#igC)"/></svg>@purvapankh</a>
+    </div>
+    <div class="foot"><span>UX Design Manager · © 2026 Pankaj Pawar</span><span>Built using <a href="https://www.figma.com" target="_blank" rel="noopener">Figma</a> and <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>.</span></div>
+  </div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1288,"height":3000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { active: 'overview' };
+    this._seen = {};
+  }
+  componentDidMount() {
+    this._ids = ['overview', 'problem', 'research', 'decisions', 'solution', 'scalability', 'impact', 'reflection'];
+    if (typeof IntersectionObserver === 'undefined') return;
+    this._io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { this._seen[e.target.id] = e.isIntersecting; });
+      const hit = this._ids.find((id) => this._seen[id]);
+      if (hit && hit !== this.state.active) this.setState({ active: hit });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    this._ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) this._io.observe(el);
+    });
+  }
+  componentWillUnmount() {
+    if (this._io) this._io.disconnect();
+  }
+  go(id) {
+    return (e) => {
+      e.preventDefault();
+      const el = document.getElementById(id);
+      if (!el) return;
+      const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      this.setState({ active: id });
+    };
+  }
+  renderVals() {
+    const a = this.state.active;
+    const c = (id) => (a === id ? 'on' : '');
+    return {
+      cOverview: c('overview'),
+      cProblem: c('problem'),
+      cResearch: c('research'),
+      cDecisions: c('decisions'),
+      cSolution: c('solution'),
+      cScalability: c('scalability'),
+      cImpact: c('impact'),
+      cReflection: c('reflection'),
+      goOverview: this.go('overview'),
+      goProblem: this.go('problem'),
+      goResearch: this.go('research'),
+      goDecisions: this.go('decisions'),
+      goSolution: this.go('solution'),
+      goScalability: this.go('scalability'),
+      goImpact: this.go('impact'),
+      goReflection: this.go('reflection'),
+    };
+  }
+}
+</script>
+</body>
+</html>

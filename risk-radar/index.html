@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></link>
+<style>
+  body{margin:0;font-family:'Plus Jakarta Sans',sans-serif;}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-thumb{background:#d8dde0;border-radius:4px}
+  .rr-setting-row{transition:background .15s ease;border-radius:8px}
+  .rr-setting-row:hover{background:#f0f1f3}
+  .rr-ws-row{transition:background .15s ease;cursor:pointer}
+  .rr-ws-row:hover{background:#f0f1f3}
+  div[style*="border:1px solid #eceeef"]{border-color:#c4cdc8 !important}
+  [style*="cursor:pointer"],button{transition:filter .15s ease}
+  [style*="cursor:pointer"]:hover,button:hover{filter:brightness(0.94)}
+  [data-rr-drawer] [style*="cursor:pointer"]:hover{filter:none}
+  [style*="cursor: pointer"],[style*="cursor:pointer"]{transition:filter .15s ease}
+  [style*="cursor: pointer"]:hover,[style*="cursor:pointer"]:hover,button:hover{filter:brightness(0.93)}
+  [data-rr-drawer] [style*="cursor: pointer"]:hover,[data-rr-drawer] [style*="cursor:pointer"]:hover{filter:none}
+  [data-rr-flyout] div{font-weight:500 !important;transition:background .15s ease}
+  [data-rr-flyout] div:hover{background:#f0f1f3 !important}
+  [data-rr-drawer] div{transition:background .15s ease}
+  [data-rr-drawer] div:hover{background:transparent}
+  [data-rr-drawer] div[style*="gap:2px"]{gap:8px !important}
+  [data-rr-drawer] div[style*="padding-left:16px"] div{font-weight:400 !important}
+  [data-rr-drawer] div[style*="background:#9fe88d"]{background:#9fe88d !important}
+  [data-rr-drawer] div[style*="box-shadow:inset 3px 0 0 #1f4b3e"]{box-shadow:none !important}
+  [data-rr-drawer] div[style*="background:#9fe88d"]{color:#1f4b3e !important}
+</style>
+</helmet>
+
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;min-height:100vh;width:100%;font-family:'Plus Jakarta Sans',sans-serif;background:#fff">
+    <div style="flex:1;background:#dcdcdc;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;gap:24px">
+      <div style="width:420px;max-width:100%;aspect-ratio:1.55;background:#fff;border-radius:16px"></div>
+      <div style="display:flex;gap:6px">
+        <div style="width:6px;height:6px;border-radius:50%;background:#b9bdbf"></div>
+        <div style="width:6px;height:6px;border-radius:50%;background:#b9bdbf"></div>
+        <div style="width:6px;height:6px;border-radius:50%;background:#b9bdbf"></div>
+        <div style="width:6px;height:6px;border-radius:50%;background:#b9bdbf"></div>
+      </div>
+      <div style="text-align:center;max-width:420px">
+        <div style="font-size:22px;font-weight:700;color:#1a1d21;margin-bottom:10px">Risk Radar</div>
+        <div style="font-size:13px;line-height:1.6;color:#6b7280">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris,</div>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px">
+      <div style="width:100%;max-width:340px;display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px">
+          <div style="width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,#9fe88d,#1f4b3e)"></div>
+          <div style="font-size:24px;font-weight:800;color:#1f4b3e">Trans<span style="color:#1a1d21">Bnk</span></div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:22px;font-weight:700;color:#1f4b3e">Login</div>
+          <div style="font-size:13px;color:#9aa1a9;margin-top:4px">Enter your details to create new account</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <label style="font-size:12px;color:#6b7280">User ID</label>
+          <input type="text" placeholder="Enter your user ID" value="{{ userId }}" onChange="{{ setUserId }}" style="padding:11px 14px;border:1px solid #e3e5e8;border-radius:8px;font-size:13px;font-family:inherit;outline:none;color:#1a1d21"></input>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <label style="font-size:12px;color:#6b7280">Password</label>
+          <div style="position:relative">
+            <input type="password" placeholder="Enter your password" style="width:100%;box-sizing:border-box;padding:11px 36px 11px 14px;border:1px solid #e3e5e8;border-radius:8px;font-size:13px;font-family:inherit;outline:none;color:#1a1d21"></input>
+            <svg viewBox="0 0 24 24" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:#9aa1a9;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          </div>
+          <div style="text-align:right;margin-top:2px"><a href="#" style="font-size:12px;color:#1f4b3e;text-decoration:underline">Forgot Password?</a></div>
+        </div>
+        <button onClick="{{ doLogin }}" style="padding:13px;border:none;border-radius:8px;background:#1f4b3e;color:#fff;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;margin-top:4px">Login</button>
+        <div style="text-align:center;font-size:12px;color:#6b7280">Already have an account? <a href="#" style="color:#1a1d21;text-decoration:underline;font-weight:600">Register Now</a></div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isApp }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;min-height:100vh;width:100%;font-family:'Plus Jakarta Sans',sans-serif;background:#f3f4f6;color:#1a1d21;position:relative">
+
+  <div style="width:64px;flex-shrink:0;background:#fff;border-right:1px solid #eceeef;display:flex;flex-direction:column;align-items:center;padding:18px 0;justify-content:space-between;position:relative">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:14px;width:100%">
+      <div onClick="{{ toggleDrawer }}" style="width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#1a1d21;margin-bottom:4px">
+        <svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </div>
+      <div onMouseEnter="{{ openHoverNav }}" onMouseLeave="{{ closeHoverNav }}" style="position:relative">
+        <div onClick="{{ goAccounts }}" style="width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:{{ accountsRailBg }};color:{{ accountsRailColor }}">
+          <svg viewBox="0 0 24 24" style="width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9.3"></circle><path d="M9 9.5c0-1.4 1.2-2.4 3-2.4s3 1 3 2.1c0 1.6-2 1.9-2.7 3.1-.2.4-.3.8-.3 1.3M12 17v.2"></path></svg>
+        </div>
+        <sc-if value="{{ hoverNav }}" hint-placeholder-val="{{ false }}">
+          <div data-rr-flyout="1" onMouseEnter="{{ openHoverNav }}" onMouseLeave="{{ closeHoverNav }}" style="position:fixed;left:50px;top:72px;width:190px;background:#fff;border:1px solid #eceeef;border-radius:10px;box-shadow:0 8px 24px #0000001f;z-index:35;padding:8px;display:flex;flex-direction:column;gap:2px">
+            <div onClick="{{ selectDashboard }}" style="padding:10px 12px;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;background:{{ dashboardHoverBg }};color:#1a1d21">Dashboard</div>
+            <div onClick="{{ selectBankBalance }}" style="padding:10px 12px;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;background:{{ bankBalanceHoverBg }};color:#1a1d21">Bank Balance</div>
+            <div onClick="{{ selectTransactions }}" style="padding:10px 12px;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;background:{{ transactionsHoverBg }};color:#1a1d21">Transactions</div>
+            <div onClick="{{ goSummary }}" style="padding:10px 12px;border-radius:7px;font-size:13px;font-weight:600;color:#1a1d21;cursor:pointer">Transaction Summary</div>
+            <div onClick="{{ closeHoverNav }}" style="padding:10px 12px;border-radius:7px;font-size:13px;font-weight:600;color:#1a1d21;cursor:pointer">Rule Manager</div>
+            <div onClick="{{ closeHoverNav }}" style="padding:10px 12px;border-radius:7px;font-size:13px;font-weight:600;color:#1a1d21;cursor:pointer">Analytic MIS</div>
+          </div>
+        </sc-if>
+      </div>
+      <div style="width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#9aa1a9">
+        <svg viewBox="0 0 24 24" style="width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M4 12a8 8 0 0 1 16 0v5a2 2 0 0 1-2 2h-1v-7h3M4 17v-5h3v7H5a2 2 0 0 1-1-1.85V17Z"></path></svg>
+      </div>
+      <div style="width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#9aa1a9">
+        <svg viewBox="0 0 24 24" style="width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M6 4h9l4 4v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"></path><path d="M9 10h6M9 14h6M9 18h3"></path></svg>
+      </div>
+      <div style="width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#9aa1a9">
+        <svg viewBox="0 0 24 24" style="width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path><circle cx="12" cy="12" r="4.2"></circle></svg>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+      <div style="width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#9aa1a9">
+        <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M4 12a8 8 0 0 1 16 0v5a2 2 0 0 1-2 2h-1v-7h3M4 17v-5h3v7H5a2 2 0 0 1-1-1.85V17Z"></path></svg>
+      </div>
+      <div style="width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#9aa1a9">
+        <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path></svg>
+      </div>
+      <div style="width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#9aa1a9">
+        <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="M16 17l5-5-5-5"></path><path d="M21 12H9"></path></svg>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ toggleDrawer }}" style="position:fixed;inset:0;z-index:29"></div>
+    <div data-rr-drawer="1" style="position:fixed;left:0;top:0;bottom:0;width:230px;background:#fff;border-right:1px solid #eceeef;box-shadow:6px 0 24px #1f4b3e14;z-index:30;display:flex;flex-direction:column;justify-content:space-between;padding:18px 14px;overflow:auto;font-family:'Plus Jakarta Sans',sans-serif">
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <div onClick="{{ toggleDrawer }}" style="width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#1a1d21;margin-bottom:6px">
+          <svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+        </div>
+        <div onClick="{{ toggleDrawerRisk }}" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:#9fe88d;cursor:pointer">
+          <svg viewBox="0 0 24 24" style="width:17px;height:17px;stroke:#1f4b3e;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0"><circle cx="12" cy="12" r="9.3"></circle><path d="M9 9.5c0-1.4 1.2-2.4 3-2.4s3 1 3 2.1c0 1.6-2 1.9-2.7 3.1-.2.4-.3.8-.3 1.3M12 17v.2"></path></svg>
+          <span style="flex:1;font-size:13.5px;font-weight:700;color:#1f4b3e">Risk Radar</span>
+          <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:#6b7280;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;transform:{{ drawerRiskArrow }}"><path d="m9 6 6 6-6 6"></path></svg>
+        </div>
+        <sc-if value="{{ drawerRiskOpen }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:1px;padding-left:16px;margin:2px 0 4px">
+            <div onClick="{{ selectDashboard }}" style="padding:9px 10px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;background:{{ dashboardHoverBg }};color:#1a1d21">Dashboard</div>
+            <div onClick="{{ goAccounts }}" style="padding:9px 10px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;background:{{ bankBalanceHoverBg }};color:#1a1d21">Bank Balance</div>
+            <div onClick="{{ goTransactions }}" style="padding:9px 10px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;background:{{ transactionsHoverBg }};color:#1a1d21">Transactions</div>
+            <div onClick="{{ goSummary }}" style="padding:9px 10px;border-radius:7px;font-size:12.5px;font-weight:600;color:#1a1d21;cursor:pointer">Transaction Summary</div>
+            <div style="padding:9px 10px;border-radius:7px;font-size:12.5px;font-weight:600;color:#1a1d21;cursor:pointer">Rule Manager</div>
+            <div style="padding:9px 10px;border-radius:7px;font-size:12.5px;font-weight:600;color:#1a1d21;cursor:pointer">Analytic MIS</div>
+          </div>
+        </sc-if>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:9px;cursor:pointer">
+          <svg viewBox="0 0 24 24" style="width:17px;height:17px;stroke:#1a1d21;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0"><path d="M4 12a8 8 0 0 1 16 0v5a2 2 0 0 1-2 2h-1v-7h3M4 17v-5h3v7H5a2 2 0 0 1-1-1.85V17Z"></path></svg>
+          <span style="flex:1;font-size:13.5px;font-weight:600;color:#1a1d21">Payouts</span>
+          <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:#6b7280;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0"><path d="m9 6 6 6-6 6"></path></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:9px;cursor:pointer">
+          <svg viewBox="0 0 24 24" style="width:17px;height:17px;stroke:#1a1d21;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0"><path d="M6 4h9l4 4v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"></path><path d="M9 10h6M9 14h6M9 18h3"></path></svg>
+          <span style="flex:1;font-size:13.5px;font-weight:600;color:#1a1d21">Docuflow</span>
+          <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:#6b7280;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0"><path d="m9 6 6 6-6 6"></path></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:9px;cursor:pointer">
+          <svg viewBox="0 0 24 24" style="width:17px;height:17px;stroke:#1a1d21;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0"><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path><circle cx="12" cy="12" r="4.2"></circle></svg>
+          <span style="flex:1;font-size:13.5px;font-weight:600;color:#1a1d21">UPI Pay</span>
+          <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:#6b7280;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0"><path d="m9 6 6 6-6 6"></path></svg>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:9px;cursor:pointer">
+          <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#9aa1a9;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0"><path d="M4 12a8 8 0 0 1 16 0v5a2 2 0 0 1-2 2h-1v-7h3M4 17v-5h3v7H5a2 2 0 0 1-1-1.85V17Z"></path></svg>
+          <span style="font-size:13px;color:#6b7280">Support</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:9px;cursor:pointer">
+          <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#9aa1a9;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path></svg>
+          <span style="font-size:13px;color:#6b7280">Settings</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:9px;cursor:pointer">
+          <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#9aa1a9;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="M16 17l5-5-5-5"></path><path d="M21 12H9"></path></svg>
+          <span style="font-size:13px;color:#6b7280">Logout</span>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <div style="height:70px;flex-shrink:0;background:#fff;border-bottom:1px solid #eceeef;display:flex;align-items:center;justify-content:space-between;padding:0 24px;gap:16px">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="font-size:14.5px;font-weight:600;color:#1a1d21;white-space:nowrap;flex-shrink:0">Risk Radar <span style="color:#9aa1a9;font-weight:500">/ {{ pageLabel }}</span></div>
+        <div style="display:flex;align-items:center;gap:6px;border:1px solid #e3e5e8;border-radius:20px;padding:7px 14px;font-size:12.5px;color:#1a1d21;cursor:pointer;flex-shrink:0">{{ headerDateLabel }}<svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:#6b7280;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="m6 9 6 6 6-6"></path></svg></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;flex-shrink:0">
+        <div style="display:flex;align-items:center;gap:10px;border:1px solid #e3e5e8;border-radius:20px;padding:6px 14px">
+          <div style="text-align:right;line-height:1.3">
+            <div style="font-size:10.5px;color:#9aa1a9">Your workspace</div>
+            <div style="font-size:12.5px;font-weight:600;color:#1a1d21">{{ wsEntityName }} <span style="font-weight:400;color:#9aa1a9">| {{ wsProgramme }}</span></div>
+          </div>
+          <div onClick="{{ openWorkspace }}" style="width:28px;height:28px;border-radius:50%;border:1px solid #e3e5e8;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0">
+            <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:#6b7280;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M17 3 21 7l-4 4"></path><path d="M3 7h18"></path><path d="M7 21 3 17l4-4"></path><path d="M21 17H3"></path></svg>
+          </div>
+        </div>
+        <div style="position:relative">
+          <svg viewBox="0 0 24 24" style="width:19px;height:19px;stroke:#9aa1a9;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;cursor:pointer"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>
+          <div style="position:absolute;top:-1px;right:-1px;width:7px;height:7px;border-radius:50%;background:#d23c2e"></div>
+        </div>
+        <div style="width:32px;height:32px;border-radius:50%;background:#9fe88d;color:#1f4b3e;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px">SM</div>
+      </div>
+    </div>
+
+    <sc-if value="{{ onSummary }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;overflow:auto;padding:26px 28px;display:flex;flex-direction:column;min-height:0">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <sc-for list="{{ summaryChips }}" as="chip" hint-placeholder-count="5">
+            <div onClick="{{ chip.onClick }}" style="display:flex;align-items:center;gap:6px;border:1px solid #e3e5e8;background:{{ chip.bg }};padding:8px;border-radius:20px;font-size:12.5px;font-weight:{{ chip.weight }};color:{{ chip.color }};cursor:pointer"><span style="width:16px;height:16px;border-radius:50%;background:{{ chip.badgeBg }};border:{{ chip.badgeBorder }};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" style="width:10px;height:10px;stroke:{{ chip.checkColor }};fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6 9 17l-5-5"></path></svg></span>{{ chip.label }} <span style="background:{{ chip.countBg }};border-radius:10px;padding:1px 7px;font-size:11px">{{ chip.count }}</span></div>
+          </sc-for>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div onClick="{{ openSettings }}" style="width:36px;height:36px;border-radius:9px;border:1px solid #e3e5e8;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#1a1d21;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M4 6h10M4 12h16M4 18h7"></path><circle cx="17" cy="6" r="2"></circle><circle cx="20" cy="18" r="2"></circle></svg></div>
+          <div onClick="{{ openFilters }}" style="width:36px;height:36px;border-radius:9px;border:1px solid #e3e5e8;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#1a1d21;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M4 5h16l-6 8v5l-4 2v-7L4 5Z"></path></svg></div>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;height:604px;display:flex;flex-direction:column;overflow:hidden">
+        <div style="flex:1;overflow:auto;min-height:0">
+        <table style="border-collapse:collapse;font-size:13px;table-layout:fixed;width:1580px;white-space:nowrap"><colgroup><col style="width:150px"><col style="width:120px"><col style="width:130px"><col style="width:170px"><col style="width:160px"><col style="width:160px"><col style="width:150px"><col style="width:110px"><col style="width:110px"><col style="width:130px"><col style="width:190px"></colgroup>
+          <thead>
+            <tr style="background:#f7f8f8;position:sticky;top:0;z-index:2">
+              <th style="text-align:left;padding:13px 16px;font-weight:600;color:#1a1d21">Bank name</th>
+              <th style="text-align:left;padding:13px 16px;font-weight:600;color:#1a1d21">Acc number</th>
+              <th style="text-align:left;padding:13px 16px;font-weight:600;color:#1a1d21">Account type</th>
+              <th style="text-align:right;padding:13px 16px;font-weight:600;color:#1a1d21">Ongoing bal</th>
+              <th style="text-align:right;padding:13px 16px;font-weight:600;color:#1a1d21">Tot credit amt</th>
+              <th style="text-align:right;padding:13px 16px;font-weight:600;color:#1a1d21">Tot debit amt</th>
+              <th style="text-align:right;padding:13px 16px;font-weight:600;color:#1a1d21">Net balance</th>
+              <th style="text-align:right;padding:13px 16px;font-weight:600;color:#1a1d21">No of credit</th>
+              <th style="text-align:right;padding:13px 16px;font-weight:600;color:#1a1d21">No of debit</th>
+              <th style="text-align:left;padding:13px 16px;font-weight:600;color:#1a1d21">Cust ref no</th>
+              <th style="text-align:left;padding:13px 16px;font-weight:600;color:#1a1d21">Last fetch</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{ sumRows }}" as="r" hint-placeholder-count="6">
+              <tr onClick="{{ r.onClick }}" style="border-top:1px solid #f1f2f3;cursor:pointer">
+                <td style="padding:14px 16px;color:#1a1d21;font-weight:600">{{ r.bank }}</td>
+                <td style="padding:14px 16px;color:#6b7280">{{ r.acc }}</td>
+                <td style="padding:14px 16px;color:#1a1d21">{{ r.type }}</td>
+                <td style="padding:14px 16px;text-align:right;color:#1a1d21">{{ r.ongoingS }}</td>
+                <td style="padding:14px 16px;text-align:right;color:#1e9e56">{{ r.creditS }}</td>
+                <td style="padding:14px 16px;text-align:right;color:#d23c2e">{{ r.debitS }}</td>
+                <td style="padding:14px 16px;text-align:right;color:{{ r.netColor }}">{{ r.netS }}</td>
+                <td style="padding:14px 16px;text-align:right;color:#1a1d21">{{ r.noC }}</td>
+                <td style="padding:14px 16px;text-align:right;color:#1a1d21">{{ r.noD }}</td>
+                <td style="padding:14px 16px;color:#6b7280">{{ r.ref }}</td>
+                <td style="padding:14px 16px;color:#6b7280">{{ r.fetch }}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+        </div>
+        <table style="border-collapse:collapse;font-size:13px;table-layout:fixed;width:1580px;white-space:nowrap;flex-shrink:0;border-top:1px solid #eceeef;box-shadow:0 -2px 8px #0000000f;background:#fff"><colgroup><col style="width:150px"><col style="width:120px"><col style="width:130px"><col style="width:170px"><col style="width:160px"><col style="width:160px"><col style="width:150px"><col style="width:110px"><col style="width:110px"><col style="width:130px"><col style="width:190px"></colgroup>
+          <tbody>
+            <tr style="font-weight:700">
+              <td style="padding:14px 16px">Total</td>
+              <td></td><td></td>
+              <td style="padding:14px 16px;text-align:right">-</td>
+              <td style="padding:14px 16px;text-align:right;color:#1e9e56">{{ tCr }}</td>
+              <td style="padding:14px 16px;text-align:right;color:#d23c2e">{{ tDr }}</td>
+              <td style="padding:14px 16px;text-align:right">{{ tNet }}</td>
+              <td style="padding:14px 16px;text-align:right">{{ tNc }}</td>
+              <td style="padding:14px 16px;text-align:right">{{ tNd }}</td>
+              <td></td><td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ onDetail }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;overflow:auto;padding:20px 24px;display:flex;flex-direction:column;min-height:0">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <div onClick="{{ goSummary }}" style="width:36px;height:36px;border-radius:9px;border:1px solid #e3e5e8;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#1a1d21;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></div>
+          <div style="font-size:15px;font-weight:700;color:#1a1d21">{{ dView.bank }}</div>
+          <div style="background:#f1f2f3;border-radius:10px;padding:2px 9px;font-size:11.5px;font-weight:600">{{ dView.count }}</div>
+          <div style="font-size:12px;color:#6b7280;border-left:1px solid #e3e5e8;padding-left:12px">Last Fetch : <span style="color:#1a1d21">{{ dView.fetch }}</span></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <div onClick="{{ toggleCredit }}" style="display:flex;align-items:center;border:1px solid #e3e5e8;padding:8px 14px;border-radius:20px;font-size:12.5px;font-weight:600;color:{{ creditColor }};background:{{ creditBg }};cursor:pointer">Credit</div>
+          <div onClick="{{ toggleDebit }}" style="display:flex;align-items:center;border:1px solid #e3e5e8;padding:8px 14px;border-radius:20px;font-size:12.5px;font-weight:600;color:{{ debitColor }};background:{{ debitBg }};cursor:pointer">Debit</div>
+          <div onClick="{{ openSettings }}" style="width:36px;height:36px;border-radius:9px;border:1px solid #e3e5e8;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#1a1d21;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M4 6h10M4 12h16M4 18h7"></path><circle cx="17" cy="6" r="2"></circle><circle cx="20" cy="18" r="2"></circle></svg></div>
+          <div onClick="{{ openFilters }}" style="width:36px;height:36px;border-radius:9px;border:1px solid #e3e5e8;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#1a1d21;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M4 5h16l-6 8v5l-4 2v-7L4 5Z"></path></svg></div>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;display:grid;grid-template-columns:repeat(8,minmax(120px,1fr));margin-bottom:14px;overflow:hidden">
+        <div style="padding:14px 16px;border-right:1px solid #f1f2f3"><div style="font-size:11.5px;color:#9aa1a9">Account Number</div><div style="font-size:16px;font-weight:700;margin-top:6px">{{ dView.acc }}</div></div>
+        <div style="padding:14px 16px;border-right:1px solid #f1f2f3"><div style="font-size:11.5px;color:#9aa1a9">Account Type</div><div style="font-size:16px;font-weight:700;margin-top:6px">{{ dView.type }}</div></div>
+        <div style="padding:14px 16px;border-right:1px solid #f1f2f3"><div style="font-size:11.5px;color:#9aa1a9">No of Debits</div><div style="font-size:16px;font-weight:700;margin-top:6px">{{ dView.noD }}</div></div>
+        <div style="padding:14px 16px;border-right:1px solid #f1f2f3"><div style="font-size:11.5px;color:#9aa1a9">No of Credit</div><div style="font-size:16px;font-weight:700;margin-top:6px">{{ dView.noC }}</div></div>
+        <div style="padding:14px 16px;border-right:1px solid #f1f2f3"><div style="font-size:11.5px;color:#9aa1a9">Credits (&#8377;)</div><div style="font-size:16px;font-weight:700;margin-top:6px;color:#1e9e56">{{ dView.crS }}</div></div>
+        <div style="padding:14px 16px;border-right:1px solid #f1f2f3"><div style="font-size:11.5px;color:#9aa1a9">Debits (&#8377;)</div><div style="font-size:16px;font-weight:700;margin-top:6px;color:#d23c2e">{{ dView.drS }}</div></div>
+        <div style="padding:14px 16px;border-right:1px solid #f1f2f3"><div style="font-size:11.5px;color:#9aa1a9">Net (&#8377;)</div><div style="font-size:16px;font-weight:700;margin-top:6px;color:{{ dView.netColor }}">{{ dView.netS }}</div></div>
+        <div style="padding:14px 16px"><div style="font-size:11.5px;color:#9aa1a9">Ongoing Balance (&#8377;)</div><div style="font-size:16px;font-weight:700;margin-top:6px">{{ dView.onS }}</div></div>
+      </div>
+      <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;height:480px;overflow:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:980px">
+          <thead>
+            <tr style="background:#f7f8f8;position:sticky;top:0;z-index:2">
+              <th style="text-align:left;padding:13px 16px;font-weight:600">Date</th>
+              <th style="text-align:left;padding:13px 16px;font-weight:600">Narration</th>
+              <th style="text-align:left;padding:13px 16px;font-weight:600">Transaction ID</th>
+              <th style="text-align:left;padding:13px 16px;font-weight:600">Tran type</th>
+              <th style="text-align:left;padding:13px 16px;font-weight:600">Value date</th>
+              <th style="text-align:right;padding:13px 16px;font-weight:600">Amount (&#8377;)</th>
+              <th style="text-align:right;padding:13px 16px;font-weight:600">Closing balance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{ detailTxns }}" as="dt" hint-placeholder-count="10">
+              <tr style="border-top:1px solid #f1f2f3">
+                <td style="padding:13px 16px;color:#6b7280">{{ dt.date }}</td>
+                <td style="padding:13px 16px;color:#1a1d21">{{ dt.narration }}</td>
+                <td style="padding:13px 16px;color:#6b7280">{{ dt.id }}</td>
+                <td style="padding:13px 16px;font-weight:600;color:{{ dt.typeColor }}">{{ dt.type }}</td>
+                <td style="padding:13px 16px;color:#6b7280">{{ dt.valueDate }}</td>
+                <td style="padding:13px 16px;text-align:right;font-weight:600;color:{{ dt.typeColor }}">{{ dt.amount }}</td>
+                <td style="padding:13px 16px;text-align:right;color:#1a1d21">{{ dt.closing }}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ onDashboard }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;overflow:auto;padding:26px 28px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px">
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:14px 16px">
+          <div style="font-size:11.5px;color:#9aa1a9">Total Balance</div>
+          <div style="font-size:19px;font-weight:700;margin-top:6px">&#8377;12.4 Cr</div>
+          <div style="font-size:11px;color:#1e9e56;margin-top:4px">&#8593; 2.3%</div>
+        </div>
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:14px 16px">
+          <div style="font-size:11.5px;color:#9aa1a9">Available</div>
+          <div style="font-size:19px;font-weight:700;margin-top:6px;color:#1e9e56">&#8377;10.8 Cr</div>
+          <div style="font-size:11px;color:#9aa1a9;margin-top:4px">Free Liquidity</div>
+        </div>
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:14px 16px">
+          <div style="font-size:11.5px;color:#9aa1a9">Net Movement</div>
+          <div style="font-size:19px;font-weight:700;margin-top:6px">+&#8377;2.6L</div>
+          <div style="font-size:11px;color:#1e9e56;margin-top:4px">&#8593; 0.4%</div>
+        </div>
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:14px 16px">
+          <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:11.5px;color:#9aa1a9">Inflow</span><svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:#1e9e56;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></div>
+          <div style="font-size:19px;font-weight:700;margin-top:6px">&#8377;52.4L</div>
+          <div style="font-size:11px;color:#1e9e56;margin-top:4px">&#8593; 2.4L</div>
+        </div>
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:14px 16px">
+          <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:11.5px;color:#9aa1a9">Outflow</span><svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:#d23c2e;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></div>
+          <div style="font-size:19px;font-weight:700;margin-top:6px">&#8377;49.8L</div>
+          <div style="font-size:11px;color:#d23c2e;margin-top:4px">&#8593; 8.3L</div>
+        </div>
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:14px 16px">
+          <div style="font-size:11.5px;color:#9aa1a9">Failed / Reversed Trans</div>
+          <div style="font-size:19px;font-weight:700;margin-top:6px">23</div>
+          <div style="font-size:11px;color:#d23c2e;margin-top:4px">&#8593; 25%</div>
+        </div>
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:14px 16px">
+          <div style="font-size:11.5px;color:#9aa1a9">API Health</div>
+          <div style="font-size:19px;font-weight:700;margin-top:6px">98.7%</div>
+          <div style="font-size:11px;color:#9aa1a9;margin-top:4px">6/6 Synced</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.1fr 1.3fr 1fr;gap:14px;margin-bottom:14px">
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:18px">
+          <div style="font-size:14px;font-weight:700;margin-bottom:16px">Credits vs Debits</div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#6b7280;margin-bottom:4px"><span>&#8377;39.4L</span><span>&#8377;62.4L</span></div>
+          <div style="position:relative;height:52px;display:flex;align-items:center">
+            <div style="width:44%;height:100%;background:#f05a4a;border-radius:6px 0 0 6px"></div>
+            <div style="width:56%;height:100%;background:#2ca866;border-radius:0 6px 6px 0"></div>
+            <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#eafaf0;color:#1f4b3e;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap">Net: +&#8377;20.6L</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#9aa1a9;margin-top:4px"><span>-100</span><span>0</span><span>100</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid #f1f2f3">
+            <span style="font-size:11.5px;color:#6b7280">Overall Cashflow Direction &amp; Liquidity</span>
+            <span style="background:#eafaf0;color:#1f4b3e;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">+&#8377;20.6L Net</span>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:18px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+            <div style="font-size:14px;font-weight:700">Total Bank Balance</div>
+            <div style="display:flex;gap:4px">
+              <div style="width:22px;height:16px;border-radius:3px;background:#f0983c"></div>
+              <div style="width:22px;height:16px;border-radius:3px;background:#3657d6"></div>
+              <div style="width:22px;height:16px;border-radius:3px;background:#8a1538"></div>
+              <div style="width:22px;height:16px;border-radius:3px;background:#1a3a6b"></div>
+              <div style="width:22px;height:16px;border-radius:3px;background:#2bb3e0"></div>
+            </div>
+          </div>
+          <div style="font-size:26px;font-weight:700;margin-bottom:16px">&#8377;14.6 Cr</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px 10px">
+            <div>
+              <div style="font-size:11px;color:#9aa1a9">Highest Bank</div>
+              <div style="font-size:15px;font-weight:700;color:#1e9e56;margin-top:3px">&#8377;4.1 Cr &#8593;</div>
+              <div style="font-size:11px;color:#6b7280;margin-top:2px">(ICICI Bank)</div>
+            </div>
+            <div>
+              <div style="font-size:11px;color:#9aa1a9">Lowest Bank</div>
+              <div style="font-size:15px;font-weight:700;color:#f0983c;margin-top:3px">&#8377;45L &#8595;</div>
+              <div style="font-size:11px;color:#6b7280;margin-top:2px">(Axis Bank)</div>
+            </div>
+            <div>
+              <div style="font-size:11px;color:#9aa1a9">Most Active Bank</div>
+              <div style="font-size:15px;font-weight:700;margin-top:3px">184 Txn</div>
+              <div style="font-size:11px;color:#6b7280;margin-top:2px">(SBI Bank)</div>
+            </div>
+            <div>
+              <div style="font-size:11px;color:#9aa1a9">Largest Outflow</div>
+              <div style="font-size:15px;font-weight:700;color:#d23c2e;margin-top:3px">-&#8377;1.10 Cr</div>
+              <div style="font-size:11px;color:#6b7280;margin-top:2px">(Axis Bank)</div>
+            </div>
+            <div>
+              <div style="font-size:11px;color:#9aa1a9">Largest Inflow</div>
+              <div style="font-size:15px;font-weight:700;color:#1e9e56;margin-top:3px">+&#8377;69.5L</div>
+              <div style="font-size:11px;color:#6b7280;margin-top:2px">(SBI Bank)</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:18px;display:flex;flex-direction:column">
+          <div style="font-size:14px;font-weight:700;margin-bottom:12px">Red Flags &amp; Exceptions</div>
+          <div style="display:flex;flex-direction:column;gap:10px;overflow:auto;max-height:230px">
+            <sc-for list="{{ redFlags }}" as="rf" hint-placeholder-count="4">
+              <div style="border-left:3px solid {{ rf.color }};background:{{ rf.bg }};border-radius:6px;padding:10px 12px">
+                <div style="font-size:12.5px;font-weight:700;color:#1a1d21">{{ rf.title }}</div>
+                <div style="font-size:11.5px;color:#6b7280;margin-top:2px">{{ rf.detail }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:18px">
+          <div style="font-size:14px;font-weight:700;margin-bottom:14px">Liquidity Coverage Ratio</div>
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <svg viewBox="0 0 200 120" style="width:220px">
+              <sc-for list="{{ lcrGauge.tracks }}" as="trk" hint-placeholder-count="3">
+                <path d="{{ trk.d }}" fill="none" stroke="{{ trk.color }}" stroke-width="16"></path>
+              </sc-for>
+              <line x1="{{ lcrGauge.cx }}" y1="{{ lcrGauge.cy }}" x2="{{ lcrGauge.needleX }}" y2="{{ lcrGauge.needleY }}" stroke="#1a1d21" stroke-width="3" stroke-linecap="round"></line>
+              <circle cx="{{ lcrGauge.cx }}" cy="{{ lcrGauge.cy }}" r="5" fill="#1a1d21"></circle>
+              <sc-for list="{{ lcrGauge.labelPts }}" as="lp" hint-placeholder-count="4">
+                <text x="{{ lp.x }}" y="{{ lp.y }}" font-size="10" fill="#9aa1a9" text-anchor="middle">{{ lp.v }}</text>
+              </sc-for>
+            </svg>
+            <div style="font-size:30px;font-weight:700;margin-top:-20px">118%</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px solid #f1f2f3">
+            <div><div style="font-size:11px;color:#9aa1a9">HQLA</div><div style="font-size:13.5px;font-weight:700;margin-top:3px">&#8377;15.0 Cr</div></div>
+            <div><div style="font-size:11px;color:#9aa1a9">Net Outflows (30d)</div><div style="font-size:13.5px;font-weight:700;margin-top:3px">&#8377;12.7 Cr</div></div>
+            <div><div style="font-size:11px;color:#9aa1a9">Liquidity Buffer</div><div style="font-size:13.5px;font-weight:700;margin-top:3px;color:#1e9e56">+18%</div></div>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:18px">
+          <div style="font-size:14px;font-weight:700;margin-bottom:14px">Cash Flow Forecast</div>
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <svg viewBox="0 0 200 120" style="width:220px">
+              <sc-for list="{{ cffGauge.tracks }}" as="trk2" hint-placeholder-count="3">
+                <path d="{{ trk2.d }}" fill="none" stroke="{{ trk2.color }}" stroke-width="16"></path>
+              </sc-for>
+              <line x1="{{ cffGauge.cx }}" y1="{{ cffGauge.cy }}" x2="{{ cffGauge.needleX }}" y2="{{ cffGauge.needleY }}" stroke="#1a1d21" stroke-width="3" stroke-linecap="round"></line>
+              <circle cx="{{ cffGauge.cx }}" cy="{{ cffGauge.cy }}" r="5" fill="#1a1d21"></circle>
+              <sc-for list="{{ cffGauge.labelPts }}" as="lp2" hint-placeholder-count="4">
+                <text x="{{ lp2.x }}" y="{{ lp2.y }}" font-size="10" fill="#9aa1a9" text-anchor="middle">{{ lp2.v }}</text>
+              </sc-for>
+            </svg>
+            <div style="font-size:30px;font-weight:700;margin-top:-20px">94%</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px solid #f1f2f3">
+            <div><div style="font-size:11px;color:#9aa1a9">Forecasted</div><div style="font-size:13.5px;font-weight:700;margin-top:3px">&#8377;10.0 Cr</div></div>
+            <div><div style="font-size:11px;color:#9aa1a9">Actual</div><div style="font-size:13.5px;font-weight:700;margin-top:3px">&#8377;9.4 Cr</div></div>
+            <div><div style="font-size:11px;color:#9aa1a9">Variance</div><div style="font-size:13.5px;font-weight:700;margin-top:3px;color:#d23c2e">-&#8377;0.6 Cr</div></div>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:18px">
+          <div style="font-size:14px;font-weight:700;margin-bottom:14px">Min Balance Account</div>
+          <div style="text-align:center">
+            <div style="font-size:40px;font-weight:700;color:#d23c2e">2</div>
+            <div style="display:flex;gap:6px;justify-content:center;margin-top:16px">
+              <sc-for list="{{ minBalanceChips }}" as="mb" hint-placeholder-count="8">
+                <div style="width:22px;height:22px;border-radius:5px;background:{{ mb.color }}"></div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:26px;padding-top:14px;border-top:1px solid #f1f2f3">
+            <div><div style="font-size:11px;color:#9aa1a9">Bank Effected</div><div style="font-size:13.5px;font-weight:700;margin-top:3px">2</div></div>
+            <div><div style="font-size:11px;color:#9aa1a9">Shortfall</div><div style="font-size:13.5px;font-weight:700;margin-top:3px;color:#d23c2e">-&#8377; 6.5 L</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ onAccounts }}" hint-placeholder-val="{{ true }}">
+    <div style="flex:1;overflow:auto;padding:26px 28px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:22px">
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:16px 18px"><div style="font-size:12.5px;color:#9aa1a9">Total balance</div><div style="font-size:22px;font-weight:700;margin-top:8px">&#8377;6,47,50,253.00</div></div>
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:16px 18px"><div style="font-size:12.5px;color:#9aa1a9">Available balance</div><div style="font-size:22px;font-weight:700;margin-top:8px;color:#1e9e56">&#8377;6,41,75,253.00</div></div>
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:16px 18px"><div style="font-size:12.5px;color:#9aa1a9">Total minimum balance</div><div style="font-size:22px;font-weight:700;margin-top:8px;color:#f0983c">&#8377;5,75,000.00</div></div>
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:16px 18px"><div style="font-size:12.5px;color:#9aa1a9">Accounts below minimum</div><div style="font-size:22px;font-weight:700;margin-top:8px;color:#d23c2e">1</div></div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <sc-for list="{{ accountChips }}" as="chip" hint-placeholder-count="4">
+            <div onClick="{{ chip.onClick }}" style="display:flex;align-items:center;gap:6px;border:1px solid #e3e5e8;background:{{ chip.bg }};padding:8px;border-radius:20px;font-size:12.5px;font-weight:{{ chip.weight }};color:{{ chip.color }};cursor:pointer"><span style="width:16px;height:16px;border-radius:50%;background:{{ chip.badgeBg }};border:{{ chip.badgeBorder }};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" style="width:10px;height:10px;stroke:{{ chip.checkColor }};fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6 9 17l-5-5"></path></svg></span>{{ chip.label }} <span style="background:{{ chip.countBg }};border-radius:10px;padding:1px 7px;font-size:11px">{{ chip.count }}</span></div>
+          </sc-for>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div onClick="{{ toggleFetched }}" style="display:flex;align-items:center;gap:6px;border:1px solid #e3e5e8;background:{{ fetchedBg }};padding:8px;border-radius:20px;font-size:12.5px;font-weight:{{ fetchedWeight }};color:{{ fetchedColor2 }};cursor:pointer"><span style="width:16px;height:16px;border-radius:50%;background:{{ fetchedBadgeBg }};border:{{ fetchedBadgeBorder }};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" style="width:10px;height:10px;stroke:{{ fetchedCheckColor }};fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6 9 17l-5-5"></path></svg></span>Fetched <span style="background:#f1f2f3;border-radius:10px;padding:1px 7px;font-size:11px">07</span></div>
+          <div onClick="{{ toggleUnfetched }}" style="display:flex;align-items:center;gap:6px;border:1px solid #e3e5e8;background:{{ unfetchedBg }};padding:8px;border-radius:20px;font-size:12.5px;font-weight:{{ unfetchedWeight }};color:{{ unfetchedColor2 }};cursor:pointer"><span style="width:16px;height:16px;border-radius:50%;background:{{ unfetchedBadgeBg }};border:{{ unfetchedBadgeBorder }};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" style="width:10px;height:10px;stroke:{{ unfetchedCheckColor }};fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6 9 17l-5-5"></path></svg></span>Unfetched <span style="background:#f1f2f3;border-radius:10px;padding:1px 7px;font-size:11px">01</span></div>
+          <div onClick="{{ noop }}" style="width:36px;height:36px;border-radius:9px;border:1px solid #e3e5e8;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#1a1d21;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M3 12a9 9 0 1 1 3 6.7"></path><path d="M3 21v-6h6"></path></svg></div>
+          <div onClick="{{ noop }}" style="display:flex;align-items:center;gap:7px;background:#9fe88d;color:#1f4b3e;padding:8px 16px;border-radius:20px;font-size:12.5px;font-weight:700;cursor:pointer"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:#1f4b3e;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 16V4M7 9l5-5 5 5"></path><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path></svg>Export</div>
+          <div onClick="{{ openSettings }}" style="width:36px;height:36px;border-radius:9px;border:1px solid #e3e5e8;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#1a1d21;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M4 6h10M4 12h16M4 18h7"></path><circle cx="17" cy="6" r="2"></circle><circle cx="20" cy="18" r="2"></circle></svg></div>
+          <div onClick="{{ openFilters }}" style="width:36px;height:36px;border-radius:9px;border:1px solid #e3e5e8;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#1a1d21;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M4 5h16l-6 8v5l-4 2v-7L4 5Z"></path></svg></div>
+        </div>
+      </div>
+
+      <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;height:604px;display:flex;flex-direction:column;overflow:hidden">
+        <div style="flex:1;overflow:auto;min-height:0">
+        <table style="width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed"><colgroup><col style="width:160px"><col style="width:140px"><col style="width:130px"><col style="width:150px"><col style="width:150px"><col style="width:170px"><col style="width:150px"><col style="width:170px"></colgroup>
+          <thead>
+            <tr style="background:#f7f8f8;position:sticky;top:0;z-index:2">
+              <th style="text-align:left;padding:13px 16px;font-weight:600;color:#1a1d21{{ psBank }}">Bank name</th>
+              <th style="text-align:left;padding:13px 16px;font-weight:600;color:#1a1d21{{ psType }}">Account type</th>
+              <th style="text-align:left;padding:13px 16px;font-weight:600;color:#1a1d21">Account number</th>
+              <th style="text-align:right;padding:13px 16px;font-weight:600;color:#1a1d21{{ psBal }}">Balance (&#8377;)</th>
+              <th style="text-align:right;padding:13px 16px;font-weight:600;color:#1a1d21{{ psMinb }}">Min balance (&#8377;)</th>
+              <th style="text-align:right;padding:13px 16px;font-weight:600;color:#1a1d21{{ psAvail }}">Available balance (&#8377;)</th>
+              <th style="text-align:left;padding:13px 16px;font-weight:600;color:#1a1d21">Limit alert</th>
+              <th style="text-align:left;padding:13px 16px;font-weight:600;color:#1a1d21{{ psFetch }}">Last fetched on</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{ accounts }}" as="acc" hint-placeholder-count="8">
+              <tr style="border-top:1px solid #f1f2f3;background:{{ acc.rowBg }}">
+                <td style="padding:14px 16px;color:#1a1d21;font-weight:600{{ acc.psBank }}">{{ acc.bank }}</td>
+                <td style="padding:14px 16px;color:#1a1d21{{ acc.psType }}">{{ acc.type }}</td>
+                <td style="padding:14px 16px;color:#6b7280">&#8226;&#8226; {{ acc.num }}</td>
+                <td style="padding:14px 16px;text-align:right;color:#1a1d21{{ acc.psBal }}">{{ acc.balance }}</td>
+                <td style="padding:14px 16px;text-align:right;color:#1a1d21{{ acc.psMinb }}">{{ acc.minBalance }}</td>
+                <td style="padding:14px 16px;text-align:right;color:{{ acc.availColor }}{{ acc.psAvail }}">{{ acc.availBalance }}</td>
+                <td style="padding:14px 16px">
+                  <span style="display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:20px;font-size:11.5px;font-weight:600;background:{{ acc.alertBg }};color:{{ acc.alertColor }}">{{ acc.alertText }}</span>
+                </td>
+                <td style="padding:14px 16px;color:{{ acc.fetchedColor }};display:flex;align-items:center;gap:8px{{ acc.psFetch }}">{{ acc.lastFetched }}
+                  <sc-if value="{{ acc.stale }}" hint-placeholder-val="{{ false }}">
+                    <span style="width:26px;height:26px;border-radius:7px;border:1px solid #e3e5e8;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:#1a1d21;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M3 12a9 9 0 1 1 3 6.7"></path><path d="M3 21v-6h6"></path></svg></span>
+                  </sc-if>
+                </td>
+              </tr>
+            </sc-for>
+            <sc-for list="{{ accountsFiller }}" as="_f" hint-placeholder-count="0">
+              <tr style="height:49px"><td colspan="8">&nbsp;</td></tr>
+            </sc-for>
+          </tbody>
+        </table>
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;flex-shrink:0;border-top:1px solid #eceeef;box-shadow:0 -2px 8px #0000000f;background:#fff"><colgroup><col style="width:160px"><col style="width:140px"><col style="width:130px"><col style="width:150px"><col style="width:150px"><col style="width:170px"><col style="width:150px"><col style="width:170px"></colgroup>
+          <tbody>
+            <tr style="font-weight:700">
+              <td style="padding:14px 16px">Total</td>
+              <td></td><td></td>
+              <td style="padding:14px 16px;text-align:right">6,47,50,253.00</td>
+              <td style="padding:14px 16px;text-align:right;color:#f0983c">5,75,000.00</td>
+              <td style="padding:14px 16px;text-align:right;color:#1e9e56">6,41,75,253.00</td>
+              <td></td><td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ onTransactions }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;overflow:auto;padding:26px 28px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px">
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:14px 16px"><div style="font-size:11.5px;color:#9aa1a9">Credits</div><div style="font-size:18px;font-weight:700;margin-top:6px">&#8377;52.4L</div></div>
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:14px 16px"><div style="font-size:11.5px;color:#9aa1a9">Debits</div><div style="font-size:18px;font-weight:700;margin-top:6px">&#8377;49.8L</div></div>
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:14px 16px"><div style="font-size:11.5px;color:#9aa1a9">Net</div><div style="font-size:18px;font-weight:700;margin-top:6px;color:#1e9e56">+&#8377;2.6L</div></div>
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:14px 16px"><div style="font-size:11.5px;color:#9aa1a9">Closing balance</div><div style="font-size:18px;font-weight:700;margin-top:6px">&#8377;5.72 Cr</div></div>
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:14px 16px"><div style="font-size:11.5px;color:#9aa1a9">No. of credits</div><div style="font-size:18px;font-weight:700;margin-top:6px">27</div></div>
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:14px 16px"><div style="font-size:11.5px;color:#9aa1a9">No. of debits</div><div style="font-size:18px;font-weight:700;margin-top:6px">30</div></div>
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:14px 16px"><div style="font-size:11.5px;color:#9aa1a9">Unrecon txns</div><div style="font-size:18px;font-weight:700;margin-top:6px">4</div></div>
+        <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;padding:14px 16px"><div style="font-size:11.5px;color:#9aa1a9">API sync status</div><div style="font-size:18px;font-weight:700;margin-top:6px">97.8%</div></div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <sc-for list="{{ txnChips }}" as="chip" hint-placeholder-count="5">
+            <div onClick="{{ chip.onClick }}" style="display:flex;align-items:center;gap:6px;border:1px solid #e3e5e8;background:{{ chip.bg }};padding:8px;border-radius:20px;font-size:12.5px;font-weight:{{ chip.weight }};color:{{ chip.color }};cursor:pointer"><span style="width:16px;height:16px;border-radius:50%;background:{{ chip.badgeBg }};border:{{ chip.badgeBorder }};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" style="width:10px;height:10px;stroke:{{ chip.checkColor }};fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6 9 17l-5-5"></path></svg></span>{{ chip.label }} <span style="background:{{ chip.countBg }};border-radius:10px;padding:1px 7px;font-size:11px">{{ chip.count }}</span></div>
+          </sc-for>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div onClick="{{ toggleCredit }}" style="display:flex;align-items:center;gap:6px;border:1px solid #e3e5e8;padding:8px;border-radius:20px;font-size:12.5px;font-weight:600;color:{{ creditColor }};background:{{ creditBg }};cursor:pointer">
+            <sc-if value="{{ showCredit }}" hint-placeholder-val="{{ true }}"><span style="width:16px;height:16px;border-radius:50%;background:#9fe88d;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" style="width:11px;height:11px;stroke:#1f4b3e;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6 9 17l-5-5"></path></svg></span></sc-if>
+            <sc-if value="{{ hideCredit }}" hint-placeholder-val="{{ false }}"><span style="width:16px;height:16px;border-radius:50%;border:1.5px solid #c7cbce;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" style="width:10px;height:10px;stroke:#9aa1a9;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6 9 17l-5-5"></path></svg></span></sc-if>
+            Credit
+          </div>
+          <div onClick="{{ toggleDebit }}" style="display:flex;align-items:center;gap:6px;border:1px solid #e3e5e8;padding:8px;border-radius:20px;font-size:12.5px;font-weight:600;color:{{ debitColor }};background:{{ debitBg }};cursor:pointer">
+            <sc-if value="{{ showDebit }}" hint-placeholder-val="{{ true }}"><span style="width:16px;height:16px;border-radius:50%;background:#9fe88d;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" style="width:11px;height:11px;stroke:#1f4b3e;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6 9 17l-5-5"></path></svg></span></sc-if>
+            <sc-if value="{{ hideDebit }}" hint-placeholder-val="{{ false }}"><span style="width:16px;height:16px;border-radius:50%;border:1.5px solid #c7cbce;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" style="width:10px;height:10px;stroke:#9aa1a9;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6 9 17l-5-5"></path></svg></span></sc-if>
+            Debit
+          </div>
+          <div onClick="{{ noop }}" style="display:flex;align-items:center;gap:7px;background:#9fe88d;color:#1f4b3e;padding:8px 16px;border-radius:20px;font-size:12.5px;font-weight:700;cursor:pointer"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:#1f4b3e;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 16V4M7 9l5-5 5 5"></path><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path></svg>Export</div>
+          <div onClick="{{ openSettings }}" style="width:36px;height:36px;border-radius:9px;border:1px solid #e3e5e8;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#1a1d21;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M4 6h10M4 12h16M4 18h7"></path><circle cx="17" cy="6" r="2"></circle><circle cx="20" cy="18" r="2"></circle></svg></div>
+          <div onClick="{{ openFilters }}" style="width:36px;height:36px;border-radius:9px;border:1px solid #e3e5e8;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#1a1d21;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M4 5h16l-6 8v5l-4 2v-7L4 5Z"></path></svg></div>
+        </div>
+      </div>
+
+      <div style="background:#fff;border:1px solid #eceeef;border-radius:12px;height:604px;overflow:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:980px">
+          <thead>
+            <tr style="background:#f7f8f8;position:sticky;top:0;z-index:2">
+              <th style="text-align:left;padding:13px 16px;font-weight:600">Date</th>
+              <th style="text-align:left;padding:13px 16px;font-weight:600">Narration</th>
+              <th style="text-align:left;padding:13px 16px;font-weight:600">Transaction ID</th>
+              <th style="text-align:left;padding:13px 16px;font-weight:600">Bank name</th>
+              <th style="text-align:left;padding:13px 16px;font-weight:600">Account number</th>
+              <th style="text-align:left;padding:13px 16px;font-weight:600">Tran type</th>
+              <th style="text-align:left;padding:13px 16px;font-weight:600">Value date</th>
+              <th style="text-align:right;padding:13px 16px;font-weight:600">Amount (&#8377;)</th>
+              <th style="text-align:right;padding:13px 16px;font-weight:600">Closing balance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{ visibleTxns }}" as="tx" hint-placeholder-count="12">
+              <tr style="border-top:1px solid #f1f2f3">
+                <td style="padding:13px 16px;color:#6b7280">{{ tx.date }}</td>
+                <td style="padding:13px 16px;color:#1a1d21">{{ tx.narration }}</td>
+                <td style="padding:13px 16px;color:#6b7280">{{ tx.id }}</td>
+                <td style="padding:13px 16px;color:#1a1d21">{{ tx.bank }}</td>
+                <td style="padding:13px 16px;color:#6b7280">&#8226;&#8226; {{ tx.acc }}</td>
+                <td style="padding:13px 16px;font-weight:600;color:{{ tx.typeColor }}">{{ tx.type }}</td>
+                <td style="padding:13px 16px;color:#6b7280">{{ tx.valueDate }}</td>
+                <td style="padding:13px 16px;text-align:right;font-weight:600;color:{{ tx.typeColor }}">{{ tx.amount }}</td>
+                <td style="padding:13px 16px;text-align:right;color:#1a1d21">{{ tx.closing }}</td>
+              </tr>
+            </sc-for>
+            <sc-for list="{{ txnFiller }}" as="_f" hint-placeholder-count="0">
+              <tr style="height:48px"><td colspan="9">&nbsp;</td></tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ showFilters }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeOverlay }}" style="position:fixed;inset:0;background:#00000055;z-index:40"></div>
+    <div style="position:fixed;top:12px;right:12px;bottom:12px;width:430px;background:#fff;z-index:41;box-shadow:0 12px 32px #00000026;border-radius:12px;overflow:hidden;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid #eceeef">
+        <div style="font-size:16px;font-weight:700">Filters</div>
+        <svg onClick="{{ closeOverlay }}" viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#6b7280;fill:none;stroke-width:2;stroke-linecap:round;cursor:pointer"><path d="M5 5l14 14M19 5 5 19"></path></svg>
+      </div>
+      <div style="display:flex;flex:1;min-height:0">
+        <div style="width:160px;border-right:1px solid #eceeef;padding:8px 0;flex-shrink:0">
+          <sc-for list="{{ filterTabs }}" as="ft" hint-placeholder-count="7">
+            <div onClick="{{ ft.onClick }}" style="padding:11px 18px;font-size:13px;color:{{ ft.color }};background:{{ ft.bg }};cursor:pointer">{{ ft.label }}</div>
+          </sc-for>
+        </div>
+        <div style="flex:1;padding:16px;overflow:auto">
+        <sc-if value="{{ isBankNameTab }}" hint-placeholder-val="{{ true }}">
+          <div style="position:relative;margin-bottom:12px">
+            <svg viewBox="0 0 24 24" style="position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:#9aa1a9;fill:none;stroke-width:2;stroke-linecap:round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input placeholder="Type to search" style="width:100%;box-sizing:border-box;padding:9px 12px 9px 32px;border:1px solid #e3e5e8;border-radius:8px;font-size:12.5px;font-family:inherit;outline:none"></input>
+          </div>
+          <sc-for list="{{ filterBanks }}" as="fb" hint-placeholder-count="5">
+            <div onClick="{{ fb.toggle }}" style="display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #f4f5f6;font-size:13px;color:#1a1d21;cursor:pointer">
+              <span style="width:17px;height:17px;border-radius:4px;background:{{ fb.boxBg }};border:1.5px solid {{ fb.boxBorder }};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" style="width:11px;height:11px;stroke:{{ fb.checkColor }};fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6 9 17l-5-5"></path></svg></span>{{ fb.name }}
+            </div>
+          </sc-for>
+        </sc-if>
+
+        <sc-if value="{{ isAccountTypeTab }}" hint-placeholder-val="{{ false }}">
+          <sc-for list="{{ filterTypes }}" as="ft2" hint-placeholder-count="4">
+            <div onClick="{{ ft2.toggle }}" style="display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #f4f5f6;font-size:13px;color:#1a1d21;cursor:pointer">
+              <span style="width:17px;height:17px;border-radius:4px;background:{{ ft2.boxBg }};border:1.5px solid {{ ft2.boxBorder }};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" style="width:11px;height:11px;stroke:{{ ft2.checkColor }};fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6 9 17l-5-5"></path></svg></span>{{ ft2.name }}
+            </div>
+          </sc-for>
+        </sc-if>
+
+        <sc-if value="{{ isAccountNumberTab }}" hint-placeholder-val="{{ false }}">
+          <sc-for list="{{ filterAccountNums }}" as="an" hint-placeholder-count="8">
+            <div onClick="{{ an.toggle }}" style="display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #f4f5f6;font-size:13px;color:#1a1d21;cursor:pointer">
+              <span style="width:17px;height:17px;border-radius:4px;background:{{ an.boxBg }};border:1.5px solid {{ an.boxBorder }};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" style="width:11px;height:11px;stroke:{{ an.checkColor }};fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6 9 17l-5-5"></path></svg></span>&#8226;&#8226; {{ an.name }}
+            </div>
+          </sc-for>
+        </sc-if>
+
+        <sc-if value="{{ isBalanceTab }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:12px;color:#6b7280;margin-bottom:8px">Balance range (&#8377;)</div>
+          <div style="display:flex;gap:10px">
+            <input placeholder="Min" value="{{ balanceMin }}" onChange="{{ setBalanceMin }}" style="flex:1;box-sizing:border-box;padding:9px 12px;border:1px solid #e3e5e8;border-radius:8px;font-size:12.5px;font-family:inherit;outline:none"></input>
+            <input placeholder="Max" value="{{ balanceMax }}" onChange="{{ setBalanceMax }}" style="flex:1;box-sizing:border-box;padding:9px 12px;border:1px solid #e3e5e8;border-radius:8px;font-size:12.5px;font-family:inherit;outline:none"></input>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isMinBalanceTab }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:12px;color:#6b7280;margin-bottom:8px">Minimum balance range (&#8377;)</div>
+          <div style="display:flex;gap:10px">
+            <input placeholder="Min" value="{{ minBalMin }}" onChange="{{ setMinBalMin }}" style="flex:1;box-sizing:border-box;padding:9px 12px;border:1px solid #e3e5e8;border-radius:8px;font-size:12.5px;font-family:inherit;outline:none"></input>
+            <input placeholder="Max" value="{{ minBalMax }}" onChange="{{ setMinBalMax }}" style="flex:1;box-sizing:border-box;padding:9px 12px;border:1px solid #e3e5e8;border-radius:8px;font-size:12.5px;font-family:inherit;outline:none"></input>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isAvailableBalanceTab }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:12px;color:#6b7280;margin-bottom:8px">Available balance range (&#8377;)</div>
+          <div style="display:flex;gap:10px">
+            <input placeholder="Min" value="{{ availMin }}" onChange="{{ setAvailMin }}" style="flex:1;box-sizing:border-box;padding:9px 12px;border:1px solid #e3e5e8;border-radius:8px;font-size:12.5px;font-family:inherit;outline:none"></input>
+            <input placeholder="Max" value="{{ availMax }}" onChange="{{ setAvailMax }}" style="flex:1;box-sizing:border-box;padding:9px 12px;border:1px solid #e3e5e8;border-radius:8px;font-size:12.5px;font-family:inherit;outline:none"></input>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isLastFetchedTab }}" hint-placeholder-val="{{ false }}">
+          <sc-for list="{{ filterFetchOptions }}" as="lf" hint-placeholder-count="3">
+            <div onClick="{{ lf.toggle }}" style="display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #f4f5f6;font-size:13px;color:#1a1d21;cursor:pointer">
+              <span style="width:17px;height:17px;border-radius:4px;background:{{ lf.boxBg }};border:1.5px solid {{ lf.boxBorder }};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" style="width:11px;height:11px;stroke:{{ lf.checkColor }};fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6 9 17l-5-5"></path></svg></span>{{ lf.name }}
+            </div>
+          </sc-for>
+        </sc-if>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;padding:16px 22px;border-top:1px solid #eceeef">
+        <button onClick="{{ closeOverlay }}" style="flex:1;padding:11px;border-radius:8px;border:1px solid #d8dde0;background:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer">Cancel</button>
+        <button onClick="{{ applyFilters }}" style="flex:1;padding:11px;border-radius:8px;border:none;background:#1f4b3e;color:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer">Apply</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showWorkspace }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeOverlay }}" style="position:fixed;inset:0;background:#1a1d2166;z-index:40"></div>
+    <div style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:440px;max-width:92vw;background:#fff;border-radius:12px;z-index:41;box-shadow:0 12px 32px #00000026;padding:16px 16px 14px;font-family:'Plus Jakarta Sans',sans-serif">
+      <div style="display:flex">
+        <div style="flex:1;font-size:11.5px;font-weight:600;color:#9aa1a9;padding:0 10px 8px">Entity</div>
+        <div style="flex:1;font-size:11.5px;font-weight:600;color:#9aa1a9;padding:0 10px 8px;border-left:1px solid #eceeef">Programme</div>
+      </div>
+      <div style="display:flex">
+        <div style="flex:1;padding-right:8px">
+          <sc-for list="{{ wsEntities }}" as="en" hint-placeholder-count="5">
+            <div class="rr-ws-row" onClick="{{ en.onClick }}" style="padding:9px 10px;font-size:13px;border-radius:8px;margin:1px 0;cursor:pointer;background:{{ en.bg }};color:{{ en.color }};font-weight:{{ en.weight }}">{{ en.name }}</div>
+          </sc-for>
+        </div>
+        <div style="flex:1;border-left:1px solid #eceeef;padding-left:8px">
+          <sc-for list="{{ wsProgrammes }}" as="pg" hint-placeholder-count="6">
+            <div class="rr-ws-row" onClick="{{ pg.onClick }}" style="display:flex;align-items:center;gap:8px;padding:9px 8px;font-size:13px;color:#1a1d21;border-radius:8px;margin:1px 0;cursor:pointer">
+              <span style="width:16px;height:16px;border-radius:50%;border:1.5px solid {{ pg.boxBorder }};background:{{ pg.boxBg }};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" style="width:10px;height:10px;stroke:{{ pg.checkColor }};fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+              {{ pg.name }}
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button onClick="{{ closeOverlay }}" style="flex:1;padding:9px;border-radius:8px;border:1px solid #d8dde0;background:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer">Cancel</button>
+        <button onClick="{{ closeOverlay }}" style="flex:1;padding:9px;border-radius:8px;border:none;background:#1f4b3e;color:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer">Apply</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showSettings }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeOverlay }}" style="position:fixed;inset:0;background:#00000055;z-index:40"></div>
+    <div style="position:fixed;top:12px;right:12px;bottom:12px;width:430px;background:#fff;z-index:41;box-shadow:0 12px 32px #00000026;border-radius:12px;overflow:hidden;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid #eceeef">
+        <div style="font-size:16px;font-weight:700">Table Setting</div>
+        <svg onClick="{{ closeOverlay }}" viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#6b7280;fill:none;stroke-width:2;stroke-linecap:round;cursor:pointer"><path d="M5 5l14 14M19 5 5 19"></path></svg>
+      </div>
+      <div style="flex:1;overflow:auto;padding:16px 22px">
+        <sc-for list="{{ settingsCols }}" as="col" hint-placeholder-count="13">
+          <div class="rr-setting-row" style="display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid #f4f5f6;font-size:13px;color:#1a1d21">
+            <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#c4c8cb;fill:none;stroke-width:2;stroke-linecap:round;cursor:grab;flex-shrink:0"><circle cx="9" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="18" r="1"></circle></svg>
+            <span onClick="{{ col.toggle }}" style="width:17px;height:17px;border-radius:4px;background:{{ col.boxBg }};border:1.5px solid {{ col.boxBorder }};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer"><svg viewBox="0 0 24 24" style="width:11px;height:11px;stroke:{{ col.checkColor }};fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+            <span style="flex:1">{{ col.name }}</span>
+            <span onClick="{{ col.pinToggle }}" style="width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;cursor:{{ col.pinCursor }};flex-shrink:0;background:{{ col.pinBg }}"><svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:{{ col.pinColor }};fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M12 17v5"></path><path d="M9 3h6l-1 6 3 3H7l3-3-1-6Z"></path></svg></span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:10px;padding:16px 22px;border-top:1px solid #eceeef">
+        <button onClick="{{ closeOverlay }}" style="flex:1;padding:11px;border-radius:8px;border:1px solid #d8dde0;background:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer">Cancel</button>
+        <button onClick="{{ closeOverlay }}" style="flex:1;padding:11px;border-radius:8px;border:none;background:#1f4b3e;color:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer">Apply</button>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    page: 'login',
+    overlay: 'none',
+    showCredit: false,
+    showDebit: false,
+    drawerOpen: false,
+    hoverNav: false,
+    drawerRiskOpen: false,
+    accountBankFilter: null,
+    txnBankFilter: null,
+    filterBankChecked: {},
+    colChecked: {},
+    filterTab: 'Bank Name',
+    filterTypeChecked: {},
+    filterAccNumChecked: {},
+    filterFetchChecked: {},
+    balanceMin: '', balanceMax: '',
+    minBalMin: '', minBalMax: '',
+    availMin: '', availMax: '',
+    appliedFilters: null,
+    fetchFilter: null,
+    wsEntity: 'TransBnk Demo',
+    wsProgramme: '88488',
+    summaryType: null,
+    selBank: 0,
+  };
+
+  accounts = [
+    { bank:'Axis Bank', type:'Current account', num:'2345', balance:'64,30,875.90', minBalance:'1,00,000.00', availBalance:'63,30,875.90', alertText:'Above min', alertIcon:'\u2713', alertBg:'#e3f6ea', alertColor:'#1e9e56', lastFetched:'4 Nov 2025, 10:15 AM', rowBg:'#fff', availColor:'#1a1d21', fetchedColor:'#6b7280', stale:false },
+    { bank:'Axis Bank', type:'Savings account', num:'5679', balance:'1,25,00,000.00', minBalance:'1,00,000.00', availBalance:'1,24,00,000.00', alertText:'Above min', alertIcon:'\u2713', alertBg:'#e3f6ea', alertColor:'#1e9e56', lastFetched:'4 Nov 2025, 10:15 AM', rowBg:'#fff', availColor:'#1a1d21', fetchedColor:'#6b7280', stale:false },
+    { bank:'Axis Bank', type:'Taxation', num:'3456', balance:'87,56,340.60', minBalance:'75,000.00', availBalance:'86,81,340.60', alertText:'Above min', alertIcon:'\u2713', alertBg:'#e3f6ea', alertColor:'#1e9e56', lastFetched:'4 Nov 2025, 10:15 AM', rowBg:'#fff', availColor:'#1a1d21', fetchedColor:'#6b7280', stale:false },
+    { bank:'Bank of Baroda', type:'Salary', num:'8742', balance:'82,50,500.00', minBalance:'50,000.00', availBalance:'82,00,500.00', alertText:'Above min', alertIcon:'\u2713', alertBg:'#e3f6ea', alertColor:'#1e9e56', lastFetched:'3 Nov 2025, 3:15 AM', rowBg:'#fdf1ef', availColor:'#1a1d21', fetchedColor:'#d23c2e', stale:true },
+    { bank:'HDFC Bank', type:'Salary', num:'1234', balance:'76,48,215.25', minBalance:'50,000.00', availBalance:'75,98,215.25', alertText:'Above min', alertIcon:'\u2713', alertBg:'#e3f6ea', alertColor:'#1e9e56', lastFetched:'4 Nov 2025, 10:15 AM', rowBg:'#fff', availColor:'#1a1d21', fetchedColor:'#6b7280', stale:false },
+    { bank:'ICICI Bank', type:'Current account', num:'6724', balance:'98,75,420.75', minBalance:'75,000.00', availBalance:'98,00,420.75', alertText:'Above min', alertIcon:'\u2713', alertBg:'#e3f6ea', alertColor:'#1e9e56', lastFetched:'4 Nov 2025, 10:15 AM', rowBg:'#fff', availColor:'#1a1d21', fetchedColor:'#6b7280', stale:false },
+    { bank:'ICICI Bank', type:'Escrow', num:'1412', balance:'1,12,43,900.50', minBalance:'50,000.00', availBalance:'1,11,93,900.50', alertText:'Above min', alertIcon:'\u2713', alertBg:'#e3f6ea', alertColor:'#1e9e56', lastFetched:'4 Nov 2025, 10:15 AM', rowBg:'#fff', availColor:'#1a1d21', fetchedColor:'#6b7280', stale:false },
+    { bank:'State Bank of India', type:'Current account', num:'1478', balance:'45,000.00', minBalance:'75,000.00', availBalance:'-30,000.00', alertText:'Below min', alertIcon:'\u26A0', alertBg:'#fcebe9', alertColor:'#d23c2e', lastFetched:'4 Nov 2025, 10:15 AM', rowBg:'#fff', availColor:'#d23c2e', fetchedColor:'#6b7280', stale:false },
+  ];
+
+  transactions = [
+    { date:'4th Nov 25, 05:00 PM', narration:'Salary Credit', id:'TH2904958045', bank:'Axis Bank', acc:'8765', type:'Credit', valueDate:'4th Nov 25, 5:15 PM', amount:'+45,000.00', closing:'40,82,350.75' },
+    { date:'4th Nov 25, 04:35 PM', narration:'Salary Credit', id:'TXN4029385711', bank:'HDFC Bank', acc:'1234', type:'Credit', valueDate:'4th Nov 25, 04:40 PM', amount:'+20,000.00', closing:'40,98,150.75' },
+    { date:'4th Nov 25, 04:30 PM', narration:'Vendor Payment', id:'TXN4029385710', bank:'ICICI Bank', acc:'5678', type:'Debit', valueDate:'4th Nov 25, 04:35 PM', amount:'-18,500.00', closing:'20,13,740.80' },
+    { date:'4th Nov 25, 04:25 PM', narration:'UPI Transfer', id:'TXN4029385709', bank:'Axis Bank', acc:'2345', type:'Credit', valueDate:'4th Nov 25, 04:30 PM', amount:'+15,000.00', closing:'21,17,000.80' },
+    { date:'4th Nov 25, 04:20 PM', narration:'Payment of Tax', id:'TXN4029385708', bank:'HDFC Bank', acc:'6789', type:'Debit', valueDate:'4th Nov 25, 04:25 PM', amount:'-10,000.00', closing:'13,56,890.65' },
+    { date:'4th Nov 25, 04:15 PM', narration:'Interest Credit', id:'TXN4029385707', bank:'ICICI Bank', acc:'3456', type:'Credit', valueDate:'4th Nov 25, 04:20 PM', amount:'+5,000.00', closing:'31,55,640.65' },
+    { date:'4th Nov 25, 04:10 PM', narration:'Fund Transfer', id:'TXN4029385706', bank:'Axis Bank', acc:'4567', type:'Debit', valueDate:'4th Nov 25, 04:15 PM', amount:'-25,000.00', closing:'33,78,150.75' },
+    { date:'4th Nov 25, 04:05 PM', narration:'EMI Debit', id:'TXN4029385705', bank:'SBI Bank', acc:'8902', type:'Debit', valueDate:'4th Nov 25, 04:10 PM', amount:'-30,000.00', closing:'4,00,650.75' },
+    { date:'4th Nov 25, 04:00 PM', narration:'Salary Credit', id:'TXN4029385704', bank:'SBI Bank', acc:'3210', type:'Credit', valueDate:'4th Nov 25, 04:05 PM', amount:'+50,000.00', closing:'11,92,000.80' },
+    { date:'4th Nov 25, 03:55 PM', narration:'UPI Payment', id:'TXN4029385703', bank:'Axis Bank', acc:'2341', type:'Debit', valueDate:'4th Nov 25, 04:00 PM', amount:'-5,500.00', closing:'12,10,945.80' },
+    { date:'4th Nov 25, 03:50 PM', narration:'Vendor Payment', id:'TXN4029385702', bank:'HDFC Bank', acc:'4321', type:'Debit', valueDate:'4th Nov 25, 03:55 PM', amount:'-3,000.00', closing:'41,03,640.65' },
+    { date:'4th Nov 25, 03:45 PM', narration:'UPI Transfer', id:'TXN4029385701', bank:'ICICI Bank', acc:'3210', type:'Credit', valueDate:'4th Nov 25, 03:50 PM', amount:'+12,000.00', closing:'24,03,640.65' },
+    { date:'4th Nov 25, 03:40 PM', narration:'Salary Credit', id:'TXN4029385702', bank:'HDFC Bank', acc:'4567', type:'Credit', valueDate:'4th Nov 25, 03:45 PM', amount:'+50,000.00', closing:'14,75,640.65' },
+    { date:'4th Nov 25, 03:35 PM', narration:'Vendor Payment', id:'TXN4029385703', bank:'Axis Bank', acc:'7890', type:'Debit', valueDate:'4th Nov 25, 03:40 PM', amount:'-30,000.00', closing:'19,08,245.20' },
+    { date:'4th Nov 25, 03:30 PM', narration:'Fund Transfer', id:'TXN4029385704', bank:'ICICI Bank', acc:'3456', type:'Debit', valueDate:'4th Nov 25, 03:35 PM', amount:'-5,000.00', closing:'15,06,395.20' },
+    { date:'4th Nov 25, 03:20 PM', narration:'Payment of Tax', id:'TXN4029385706', bank:'Axis Bank', acc:'7890', type:'Debit', valueDate:'4th Nov 25, 03:25 PM', amount:'-2,000.00', closing:'22,10,945.80' },
+    { date:'4th Nov 25, 03:10 PM', narration:'EMI Debit', id:'TXN4029385708', bank:'HDFC Bank', acc:'4567', type:'Debit', valueDate:'4th Nov 25, 03:15 PM', amount:'-8,500.00', closing:'84,23,150.75' },
+    { date:'4th Nov 25, 03:00 PM', narration:'Vendor Payment', id:'TXN4029385710', bank:'ICICI Bank', acc:'3210', type:'Debit', valueDate:'4th Nov 25, 03:05 PM', amount:'-10,000.00', closing:'94,75,640.65' },
+    { date:'4th Nov 25, 02:55 PM', narration:'Fund Transfer', id:'TXN4029385711', bank:'HDFC Bank', acc:'4567', type:'Debit', valueDate:'4th Nov 25, 03:00 PM', amount:'-7,500.00', closing:'53,14,395.20' },
+  ];
+
+  filterTabs = ['Bank Name','Account Type','Account Number','Balance (\u20B9)','Minimum Balance','Available Balance','Last Fetched'];
+  filterBankNames = ['Axis Bank','Bank of Baroda','HDFC Bank','ICICI Bank','State Bank of India'];
+  settingsColNames = [
+    ['Bank Name',true],['Account Type',true],['Balance',true],['Min Balance',true],['Available Balance',true],
+    ['Limit Alerts',true],['Last Fetch',true],['Action',true],
+    ['Branch / IFSC Code',false],['Customer Name',false],['Account Opening Date',false],['Interest Rate',false],['Virtual Account ID',false],
+  ];
+  redFlags = [
+    { title: 'Critical Reconciliation Gap', detail: 'HDFC Bank - \u20B912.3L unreconciled', color: '#d23c2e', bg: '#fcebe9' },
+    { title: 'API Sync Delay', detail: 'SBI API - 15 min delay', color: '#e0b020', bg: '#fdf6e0' },
+    { title: 'API Sync Delay', detail: 'SBI API - 15 min delay', color: '#e0b020', bg: '#fdf6e0' },
+    { title: 'Critical Reconciliation Gap', detail: 'HDFC Bank - \u20B912.3L unreconciled', color: '#d23c2e', bg: '#fcebe9' },
+  ];
+  minBalanceColors = ['#d23c2e', '#d23c2e', '#2ca866', '#2ca866', '#2ca866', '#f0983c', '#2ca866', '#2ca866'];
+  polarPoint(cx, cy, r, theta) { const rad = theta * Math.PI / 180; return { x: cx + r * Math.cos(rad), y: cy - r * Math.sin(rad) }; }
+  arcPath(cx, cy, r, v1, v2, max) {
+    const t1 = 180 * (1 - v1 / max), t2 = 180 * (1 - v2 / max);
+    const p1 = this.polarPoint(cx, cy, r, t1), p2 = this.polarPoint(cx, cy, r, t2);
+    return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${r} ${r} 0 0 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+  }
+  buildGauge(value, max, zones) {
+    const cx = 100, cy = 100, r = 78;
+    const tracks = zones.map(([v1, v2, color]) => ({ d: this.arcPath(cx, cy, r, v1, v2, max), color }));
+    const theta = 180 * (1 - Math.min(value, max) / max);
+    const tip = this.polarPoint(cx, cy, r - 24, theta);
+    const labels = [0, ...zones.map(z => z[1])];
+    const labelPts = labels.map(v => {
+      const t = 180 * (1 - v / max);
+      const p = this.polarPoint(cx, cy, r + 14, t);
+      return { x: p.x.toFixed(1), y: p.y.toFixed(1), v };
+    });
+    return { tracks, needleX: tip.x.toFixed(2), needleY: tip.y.toFixed(2), cx, cy, labelPts };
+  }
+  accountChipDefs = [['All Banks',8],['Axis Bank',3],['ICICI Bank',2],['Bank of Baroda',1]];
+  txnChipDefs = [['All Banks',87],['ICICI Bank',7],['HDFC Bank',6],['SBI Bank',4],['Axis Bank',7]];
+
+  doLogin = () => this.setState({ page: 'accounts' });
+  goAccounts = () => this.setState({ page: 'accounts', overlay: 'none' });
+  goTransactions = () => this.setState({ page: 'transactions', overlay: 'none' });
+  openFilters = () => this.setState({ overlay: 'filters' });
+  openSettings = () => this.setState({ overlay: 'settings' });
+  closeOverlay = () => this.setState({ overlay: 'none' });
+  openWorkspace = () => this.setState({ overlay: 'workspace' });
+  setWsEntity = (name) => this.setState({ wsEntity: name });
+  setWsProgramme = (name) => this.setState({ wsProgramme: name });
+  summaryData = [
+    { bank: 'ICICI Bank', acc: '** 3245', type: 'Escrow', ongoing: 11785300.70, credit: 8245000, debit: -7410000, noC: 11, noD: 14, ref: 'CUST10245', fetch: '10th Nov 25, 05:30 PM' },
+    { bank: 'ICICI Bank', acc: '** 7642', type: 'Savings', ongoing: 11243900.50, credit: 6510500, debit: -5940000, noC: 9, noD: 12, ref: 'CUST10246', fetch: '10th Nov 25, 05:30 PM' },
+    { bank: 'IDFC Bank', acc: '** 2891', type: 'Salary', ongoing: 12156780, credit: 9020000, debit: -8500000, noC: 12, noD: 15, ref: 'CUST102471', fetch: '10th Nov 25, 05:30 PM' },
+    { bank: 'IDFC Bank', acc: '** 6589', type: 'Escrow', ongoing: 11932450.25, credit: 7580000, debit: -8025000, noC: 8, noD: 13, ref: 'CUST10248', fetch: '10th Nov 25, 02:30 PM' },
+    { bank: 'HDFC Bank', acc: '** 9843', type: 'Current', ongoing: 11505670.60, credit: 6845000, debit: -6220000, noC: 10, noD: 11, ref: 'CUST10249', fetch: '10th Nov 25, 05:30 PM' },
+    { bank: 'SBI Bank', acc: '** 5331', type: 'Salary', ongoing: 11874200.90, credit: 7215000, debit: -7080000, noC: 7, noD: 9, ref: 'CUST10250', fetch: '10th Nov 25, 05:30 PM' },
+  ];
+  goSummary = () => this.setState({ page: 'summary', overlay: 'none', hoverNav: false, drawerOpen: false });
+  fmtIN = (n, sign = false) => {
+    const abs = Math.abs(n).toFixed(2);
+    const [int, dec] = abs.split('.');
+    const out = int.length > 3 ? int.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + int.slice(-3) : int;
+    const pre = n < 0 ? '-' : (sign && n > 0 ? '+' : '');
+    return pre + out + '.' + dec;
+  };
+  togglePin = (name) => this.setState(s => ({ pinnedCols: { ...(s.pinnedCols || {}), [name]: !(s.pinnedCols || {})[name] } }));
+  toggleCredit = () => this.setState(s => ({ showCredit: !s.showCredit, showDebit: false }));
+  toggleDebit = () => this.setState(s => ({ showDebit: !s.showDebit, showCredit: false }));
+  setUserId = e => this.setState({ userId: e.target.value });
+  noop = () => {};
+  toggleDrawer = () => this.setState(s => ({ drawerOpen: !s.drawerOpen }));
+  hoverTimer = null;
+  openHoverNav = () => { clearTimeout(this.hoverTimer); this.setState({ hoverNav: true }); };
+  closeHoverNav = () => { clearTimeout(this.hoverTimer); this.hoverTimer = setTimeout(() => this.setState({ hoverNav: false }), 180); };
+  goDashboard = () => this.setState({ page: 'dashboard', overlay: 'none' });
+  selectDashboard = () => { this.goDashboard(); this.setState({ hoverNav: false }); };
+  selectBankBalance = () => { this.goAccounts(); this.setState({ hoverNav: false }); };
+  selectTransactions = () => { this.goTransactions(); this.setState({ hoverNav: false }); };
+  toggleDrawerRisk = () => this.setState(s => ({ drawerRiskOpen: !s.drawerRiskOpen }));
+  setAccountBankFilter = (label) => this.setState(s => ({ accountBankFilter: label === 'All Banks' ? null : (s.accountBankFilter === label ? null : label) }));
+  toggleFetched = () => this.setState(s => ({ fetchFilter: s.fetchFilter === 'fetched' ? null : 'fetched' }));
+  toggleUnfetched = () => this.setState(s => ({ fetchFilter: s.fetchFilter === 'unfetched' ? null : 'unfetched' }));
+  setTxnBankFilter = (label) => this.setState(s => ({ txnBankFilter: label === 'All Banks' ? null : (s.txnBankFilter === label ? null : label) }));
+  toggleFilterBank = (name) => this.setState(s => ({ filterBankChecked: { ...s.filterBankChecked, [name]: !(s.filterBankChecked[name] ?? true) } }));
+  toggleCol = (name) => this.setState(s => ({ colChecked: { ...s.colChecked, [name]: !(s.colChecked[name] ?? true) } }));
+  setFilterTab = (tab) => this.setState({ filterTab: tab });
+  toggleFilterType = (name) => this.setState(s => ({ filterTypeChecked: { ...s.filterTypeChecked, [name]: !(s.filterTypeChecked[name] ?? true) } }));
+  toggleFilterAccNum = (num) => this.setState(s => ({ filterAccNumChecked: { ...s.filterAccNumChecked, [num]: !(s.filterAccNumChecked[num] ?? true) } }));
+  toggleFilterFetch = (name) => this.setState(s => ({ filterFetchChecked: { ...s.filterFetchChecked, [name]: !(s.filterFetchChecked[name] ?? false) } }));
+  setBalanceMin = e => this.setState({ balanceMin: e.target.value });
+  setBalanceMax = e => this.setState({ balanceMax: e.target.value });
+  setMinBalMin = e => this.setState({ minBalMin: e.target.value });
+  setMinBalMax = e => this.setState({ minBalMax: e.target.value });
+  setAvailMin = e => this.setState({ availMin: e.target.value });
+  setAvailMax = e => this.setState({ availMax: e.target.value });
+  numVal = (s) => parseFloat(String(s).replace(/,/g, '')) || 0;
+  applyFilters = () => {
+    const s = this.state;
+    this.setState({
+      overlay: 'none',
+      appliedFilters: {
+        banks: { ...s.filterBankChecked }, types: { ...s.filterTypeChecked }, accNums: { ...s.filterAccNumChecked },
+        balanceMin: s.balanceMin, balanceMax: s.balanceMax, minBalMin: s.minBalMin, minBalMax: s.minBalMax, availMin: s.availMin, availMax: s.availMax,
+      },
+    });
+  };
+
+  renderVals() {
+    const { page, overlay, showCredit, showDebit, drawerOpen, hoverNav, drawerRiskOpen, accountBankFilter, txnBankFilter, filterBankChecked, colChecked, filterTab, filterTypeChecked, filterAccNumChecked, filterFetchChecked, balanceMin, balanceMax, minBalMin, minBalMax, availMin, availMax, appliedFilters, fetchFilter } = this.state;
+    const onAccounts = page === 'accounts';
+    const onTransactions = page === 'transactions';
+    const onDashboard = page === 'dashboard';
+    let visibleTxns = this.transactions.filter(t =>
+      ((!showCredit && !showDebit) || (t.type === 'Credit' && showCredit) || (t.type === 'Debit' && showDebit)) &&
+      (!txnBankFilter || t.bank === txnBankFilter)
+    );
+    visibleTxns = visibleTxns.map(t => ({ ...t, typeColor: t.type === 'Credit' ? '#1e9e56' : '#d23c2e' }));
+
+    const makeChip = (label, count, active, setter) => ({
+      label, count: String(count).padStart(2, '0'),
+      bg: active ? '#1f4b3e' : '#fff', color: active ? '#fff' : '#1a1d21', weight: active ? 600 : 400,
+      badgeBg: active ? '#9fe88d' : 'transparent', badgeBorder: active ? 'none' : '1.5px solid #c7cbce',
+      checkColor: active ? '#1f4b3e' : '#9aa1a9',
+      countBg: active ? '#ffffff33' : '#f1f2f3',
+      onClick: () => setter(label),
+    });
+    const accountChips = this.accountChipDefs.map(([label, count]) =>
+      makeChip(label, count, label === 'All Banks' ? !accountBankFilter : accountBankFilter === label, this.setAccountBankFilter));
+    const txnChips = this.txnChipDefs.map(([label, count]) =>
+      makeChip(label, count, label === 'All Banks' ? !txnBankFilter : txnBankFilter === label, this.setTxnBankFilter));
+
+    const checkBox = (checked) => ({ boxBg: checked ? '#1f4b3e' : '#fff', boxBorder: checked ? '#1f4b3e' : '#c7cbce', checkColor: checked ? '#fff' : 'transparent' });
+    const filterBanks = this.filterBankNames.map(name => {
+      const checked = filterBankChecked[name] ?? true;
+      return { name, checked, toggle: () => this.toggleFilterBank(name), ...checkBox(checked) };
+    });
+    const accountTypes = [...new Set(this.accounts.map(a => a.type))];
+    const filterTypes = accountTypes.map(name => {
+      const checked = filterTypeChecked[name] ?? true;
+      return { name, checked, toggle: () => this.toggleFilterType(name), ...checkBox(checked) };
+    });
+    const filterAccountNums = this.accounts.map(a => a.num).map(num => {
+      const checked = filterAccNumChecked[num] ?? true;
+      return { name: num, checked, toggle: () => this.toggleFilterAccNum(num), ...checkBox(checked) };
+    });
+    const fetchOptionNames = ['Fetched today', 'Not fetched today (stale)'];
+    const filterFetchOptions = fetchOptionNames.map(name => {
+      const checked = filterFetchChecked[name] ?? false;
+      return { name, checked, toggle: () => this.toggleFilterFetch(name), ...checkBox(checked) };
+    });
+    const settingsCols = this.settingsColNames.map(([name, def]) => {
+      const checked = colChecked[name] ?? def;
+      const pinOk = ['Bank Name', 'Account Type', 'Balance', 'Action'].includes(name);
+      const pinOn = pinOk && !!(this.state.pinnedCols || {})[name];
+      return { name, checked, toggle: () => this.toggleCol(name), pinToggle: pinOk ? () => this.togglePin(name) : () => {}, pinColor: pinOk ? (pinOn ? '#1f4b3e' : '#6b7280') : '#e3e5e8', pinBg: pinOn ? '#9fe88d' : 'transparent', pinCursor: pinOk ? 'pointer' : 'not-allowed', ...checkBox(checked) };
+    });
+
+    const filteredAccounts = this.accounts.filter(a => {
+      if (accountBankFilter && a.bank !== accountBankFilter) return false;
+      if (fetchFilter === 'fetched' && a.stale) return false;
+      if (fetchFilter === 'unfetched' && !a.stale) return false;
+      if (!appliedFilters) return true;
+      if (appliedFilters.banks[a.bank] === false) return false;
+      if (appliedFilters.types[a.type] === false) return false;
+      if (appliedFilters.accNums[a.num] === false) return false;
+      const bal = this.numVal(a.balance), minB = this.numVal(a.minBalance), avail = this.numVal(a.availBalance);
+      if (appliedFilters.balanceMin && bal < this.numVal(appliedFilters.balanceMin)) return false;
+      if (appliedFilters.balanceMax && bal > this.numVal(appliedFilters.balanceMax)) return false;
+      if (appliedFilters.minBalMin && minB < this.numVal(appliedFilters.minBalMin)) return false;
+      if (appliedFilters.minBalMax && minB > this.numVal(appliedFilters.minBalMax)) return false;
+      if (appliedFilters.availMin && avail < this.numVal(appliedFilters.availMin)) return false;
+      if (appliedFilters.availMax && avail > this.numVal(appliedFilters.availMax)) return false;
+      return true;
+    });
+
+    const sType = this.state.summaryType;
+    const sIdx = this.state.selBank ?? 0;
+    const summaryChips = [['All Banks', 6, null], ['Escrow', 2, 'Escrow'], ['Saving', 1, 'Savings'], ['Salary', 2, 'Salary'], ['Current', 1, 'Current']].map(([label, count, t]) => {
+      const on = sType === t;
+      return { label, count: String(count).padStart(2, '0'), bg: on ? '#1f4b3e' : '#fff', color: on ? '#fff' : '#1a1d21', weight: on ? 600 : 400, badgeBg: on ? '#9fe88d' : 'transparent', badgeBorder: on ? 'none' : '1.5px solid #c7cbce', checkColor: on ? '#1f4b3e' : '#9aa1a9', countBg: on ? '#ffffff33' : '#f1f2f3', onClick: () => this.setState({ summaryType: t }) };
+    });
+    const sumList = this.summaryData.map((r, i) => ({ ...r, i })).filter(r => !sType || r.type === sType);
+    const sumRows = sumList.map(r => ({ bank: r.bank, acc: r.acc, type: r.type, ongoingS: this.fmtIN(r.ongoing), creditS: this.fmtIN(r.credit), debitS: this.fmtIN(r.debit), netS: this.fmtIN(r.credit + r.debit, true), netColor: (r.credit + r.debit) < 0 ? '#d23c2e' : '#1e9e56', noC: String(r.noC).padStart(2, '0'), noD: String(r.noD).padStart(2, '0'), ref: r.ref, fetch: r.fetch, onClick: () => this.setState({ page: 'bankDetail', selBank: r.i, overlay: 'none' }) }));
+    const tot = sumList.reduce((a, r) => ({ cr: a.cr + r.credit, dr: a.dr + r.debit, nC: a.nC + r.noC, nD: a.nD + r.noD }), { cr: 0, dr: 0, nC: 0, nD: 0 });
+    const tCr = this.fmtIN(tot.cr), tDr = this.fmtIN(tot.dr), tNet = this.fmtIN(tot.cr + tot.dr, true), tNc = String(tot.nC).padStart(2, '0'), tNd = String(tot.nD).padStart(2, '0');
+    const dR = this.summaryData[sIdx] || this.summaryData[0];
+    const dTxns = this.transactions.filter(t => t.bank === dR.bank && ((!showCredit && !showDebit) || (t.type === 'Credit' && showCredit) || (t.type === 'Debit' && showDebit))).map(t => ({ ...t, typeColor: t.type === 'Credit' ? '#1e9e56' : '#d23c2e' }));
+    const dView = { bank: dR.bank, acc: dR.acc, type: dR.type, noD: String(dR.noD), noC: String(dR.noC), crS: this.fmtIN(dR.credit), drS: this.fmtIN(dR.debit), netS: this.fmtIN(dR.credit + dR.debit, true), netColor: (dR.credit + dR.debit) < 0 ? '#d23c2e' : '#1e9e56', onS: this.fmtIN(dR.ongoing), fetch: dR.fetch, count: String(dTxns.length).padStart(2, '0') };
+    const pinnedCols = this.state.pinnedCols || {};
+    const pinDefs = [['bank','Bank Name',160],['type','Account Type',140],['num',null,130],['bal','Balance',150],['minb',null,150],['avail',null,170],['fetch','Action',170]];
+    const pinStyles = {};
+    let pinLeft = 0;
+    pinDefs.forEach(([key, name, w]) => {
+      if (name && pinnedCols[name]) {
+        pinStyles[key] = key === 'fetch' ? ';position:sticky;right:0px;z-index:2;background:inherit;box-shadow:-2px 0 0 #eceeef' : `;position:sticky;left:${pinLeft}px;z-index:2;background:inherit;box-shadow:2px 0 0 #eceeef`;
+        pinLeft += w;
+      } else pinStyles[key] = '';
+    });
+    return {
+      isLogin: page === 'login',
+      isApp: page !== 'login',
+      pageLabel: page === 'summary' ? 'Transaction Summary' : (page === 'bankDetail' ? dView.bank : (onTransactions ? 'Transactions' : (page === 'dashboard' ? 'Dashboard' : 'Bank Accounts'))),
+      headerDateLabel: page === 'dashboard' ? 'Last 7 Days' : 'Today',
+      onAccounts, onTransactions, onDashboard: page === 'dashboard',
+      dashboardHoverBg: page === 'dashboard' ? '#9fe88d' : 'transparent',
+      goDashboard: this.goDashboard,
+      accountsRailBg: (onAccounts || onTransactions || onDashboard) ? '#1f4b3e' : 'transparent',
+      accountsRailColor: (onAccounts || onTransactions || onDashboard) ? '#fff' : '#9aa1a9',
+      txnRailBg: onTransactions ? '#1f4b3e' : 'transparent',
+      txnRailColor: onTransactions ? '#fff' : '#9aa1a9',
+      accountsTabBg: onAccounts ? '#1f4b3e' : 'transparent',
+      accountsTabColor: onAccounts ? '#fff' : '#1a1d21',
+      txnTabBg: onTransactions ? '#1f4b3e' : 'transparent',
+      txnTabColor: onTransactions ? '#fff' : '#1a1d21',
+      showFilters: overlay === 'filters',
+      showSettings: overlay === 'settings',
+      accounts: filteredAccounts.map(a => ({ ...a, psBank: pinStyles.bank, psType: pinStyles.type, psBal: pinStyles.bal, psMinb: pinStyles.minb, psAvail: pinStyles.avail, psFetch: pinStyles.fetch })),
+      showWorkspace: overlay === 'workspace',
+      onSummary: page === 'summary',
+      onDetail: page === 'bankDetail',
+      goSummary: this.goSummary,
+      summaryChips, sumRows, tCr, tDr, tNet, tNc, tNd,
+      dView, detailTxns: dTxns,
+      openWorkspace: this.openWorkspace,
+      wsEntityName: this.state.wsEntity,
+      wsProgramme: this.state.wsProgramme,
+      wsEntities: ['TransBnk Demo', 'TransBnk Nexus', 'TransBnk OneCore', 'TransBnk Infinity', 'TransBnk Enterprise Cloud'].map(name => {
+        const on = this.state.wsEntity === name;
+        return { name, bg: on ? '#9fe88d' : 'transparent', color: on ? '#1f4b3e' : '#1a1d21', weight: on ? 600 : 400, onClick: () => this.setWsEntity(name) };
+      }),
+      wsProgrammes: ['88488', 'Liquidity Prime', 'RiskShield', 'CreditOps', 'AuditTrack', 'FundStream'].map(name => {
+        const on = this.state.wsProgramme === name;
+        return { name, boxBg: on ? '#1f4b3e' : 'transparent', boxBorder: on ? '#1f4b3e' : '#c4cdc8', checkColor: on ? '#fff' : 'transparent', onClick: () => this.setWsProgramme(name) };
+      }),
+      psBank: pinStyles.bank, psType: pinStyles.type, psBal: pinStyles.bal, psMinb: pinStyles.minb, psAvail: pinStyles.avail, psFetch: pinStyles.fetch,
+      accountChips, txnChips,
+      visibleTxns,
+      filterTabs: this.filterTabs.map(label => ({ label, bg: filterTab === label ? '#f1f2f3' : 'transparent', color: filterTab === label ? '#1a1d21' : '#6b7280', onClick: () => this.setFilterTab(label) })),
+      isBankNameTab: filterTab === 'Bank Name',
+      isAccountTypeTab: filterTab === 'Account Type',
+      isAccountNumberTab: filterTab === 'Account Number',
+      isBalanceTab: filterTab === 'Balance (\u20B9)',
+      isMinBalanceTab: filterTab === 'Minimum Balance',
+      isAvailableBalanceTab: filterTab === 'Available Balance',
+      isLastFetchedTab: filterTab === 'Last Fetched',
+      filterBanks, filterTypes, filterAccountNums, filterFetchOptions,
+      balanceMin, balanceMax, minBalMin, minBalMax, availMin, availMax,
+      setBalanceMin: this.setBalanceMin, setBalanceMax: this.setBalanceMax,
+      setMinBalMin: this.setMinBalMin, setMinBalMax: this.setMinBalMax,
+      setAvailMin: this.setAvailMin, setAvailMax: this.setAvailMax,
+      applyFilters: this.applyFilters,
+      settingsCols,
+      redFlags: this.redFlags,
+      lcrGauge: this.buildGauge(118, 150, [[0, 100, '#f3c8c4'], [100, 125, '#f6dd8a'], [125, 150, '#2ca866']]),
+      cffGauge: this.buildGauge(94, 100, [[0, 60, '#f3c8c4'], [60, 85, '#f6dd8a'], [85, 100, '#2ca866']]),
+      accountsFiller: Array.from({ length: Math.max(0, 8 - filteredAccounts.length) }),
+      txnFiller: Array.from({ length: Math.max(0, 10 - visibleTxns.length) }),
+      toggleFetched: this.toggleFetched, toggleUnfetched: this.toggleUnfetched,
+      fetchedBg: fetchFilter === 'fetched' ? '#1f4b3e' : '#fff',
+      fetchedColor2: fetchFilter === 'fetched' ? '#fff' : '#1a1d21',
+      fetchedWeight: fetchFilter === 'fetched' ? 600 : 400,
+      unfetchedWeight: fetchFilter === 'unfetched' ? 600 : 400,
+      fetchedBadgeBg: fetchFilter === 'fetched' ? '#9fe88d' : 'transparent',
+      fetchedBadgeBorder: fetchFilter === 'fetched' ? 'none' : '1.5px solid #c7cbce',
+      fetchedCheckColor: fetchFilter === 'fetched' ? '#1f4b3e' : '#9aa1a9',
+      unfetchedBg: fetchFilter === 'unfetched' ? '#1f4b3e' : '#fff',
+      unfetchedColor2: fetchFilter === 'unfetched' ? '#fff' : '#1a1d21',
+      unfetchedBadgeBg: fetchFilter === 'unfetched' ? '#9fe88d' : 'transparent',
+      unfetchedBadgeBorder: fetchFilter === 'unfetched' ? 'none' : '1.5px solid #c7cbce',
+      unfetchedCheckColor: fetchFilter === 'unfetched' ? '#1f4b3e' : '#9aa1a9',
+      minBalanceChips: this.minBalanceColors.map(color => ({ color })),
+      creditBg: showCredit ? '#1f4b3e' : '#fff',
+      debitBg: showDebit ? '#1f4b3e' : '#fff',
+      creditColor: showCredit ? '#fff' : '#1a1d21',
+      debitColor: showDebit ? '#fff' : '#1a1d21',
+      creditCheck: showCredit ? '\u2713' : '',
+      debitCheck: showDebit ? '\u2713' : '',
+      showCredit, showDebit,
+      hideCredit: !showCredit,
+      hideDebit: !showDebit,
+      doLogin: this.doLogin, goAccounts: this.goAccounts, goTransactions: this.goTransactions,
+      openFilters: this.openFilters, openSettings: this.openSettings, closeOverlay: this.closeOverlay,
+      toggleCredit: this.toggleCredit, toggleDebit: this.toggleDebit, setUserId: this.setUserId, noop: this.noop,
+      userId: this.state.userId || '',
+      drawerOpen, toggleDrawer: this.toggleDrawer,
+      hoverNav, openHoverNav: this.openHoverNav, closeHoverNav: this.closeHoverNav,
+      selectDashboard: this.selectDashboard, selectBankBalance: this.selectBankBalance, selectTransactions: this.selectTransactions,
+      drawerRiskOpen, toggleDrawerRisk: this.toggleDrawerRisk,
+      drawerRiskArrow: drawerRiskOpen ? 'rotate(90deg)' : 'rotate(0deg)',
+      bankBalanceHoverBg: onAccounts ? '#9fe88d' : 'transparent',
+      transactionsHoverBg: onTransactions ? '#9fe88d' : 'transparent',
+    };
+  }
+}
+</script>
+</body>
+</html>

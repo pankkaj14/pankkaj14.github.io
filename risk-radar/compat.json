@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "mode": "omelette",
+  "root": "project/",
+  "title": "UI screens with Plus Jakarta",
+  "entry": "Risk Radar.dc.html",
+  "pages": [
+    {
+      "path": "Risk Radar.dc.html",
+      "title": "Risk Radar",
+      "kind": "page"
+    }
+  ],
+  "migratorVersion": "artifact-migrator (claude-design-backend cdadca94e34a)",
+  "createdAt": "2026-12-02T14:05:10.527Z",
+  "source": {
+    "v": 1,
+    "app": "claude-design",
+    "url": "https://claude.ai/design/p/96a44ad3-5454-49ce-9323-e5549dc3b229",
+    "projectId": "96a44ad3-5454-49ce-9323-e5549dc3b229",
+    "exportedAt": "2026-12-02T14:05:10.527Z"
+  },
+  "report": {
+    "itemsVersion": 2,
+    "pages": {
+      "total": 1,
+      "ok": 1,
+      "partial": 0,
+      "notMigrated": 0
+    },
+    "items": [],
+    "truncated": 0,
+    "truncatedLeftOut": 0
+  }
+}

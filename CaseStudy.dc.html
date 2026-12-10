@@ -157,14 +157,16 @@ ol.plain li::marker{color:#d9541e;font-weight:700}
     <nav>
       <a class="{{ cOverview }}" href="#overview" onClick="{{ goOverview }}">Overview</a>
       <a class="{{ cProblem }}" href="#problem" onClick="{{ goProblem }}">Problem</a>
-      <span class="phase">Discover</span>
+      <span class="phase">Empathise</span>
       <a class="{{ cResearch }}" href="#research" onClick="{{ goResearch }}">Research</a>
       <span class="phase">Define</span>
       <a class="{{ cDecisions }}" href="#decisions" onClick="{{ goDecisions }}">POV &amp; HMW</a>
-      <span class="phase">Develop</span>
-      <a class="{{ cSolution }}" href="#solution" onClick="{{ goSolution }}">Prototype</a>
+      <span class="phase">Ideate</span>
+      <a class="{{ cIdeate }}" href="#ideate" onClick="{{ goIdeate }}">Solution ideas</a>
+      <span class="phase">Prototype</span>
+      <a class="{{ cSolution }}" href="#solution" onClick="{{ goSolution }}">Wireframes &amp; UI</a>
       <a class="{{ cScalability }}" href="#scalability" onClick="{{ goScalability }}">MVP &amp; V2.0</a>
-      <span class="phase">Deliver</span>
+      <span class="phase">Test</span>
       <a class="{{ cImpact }}" href="#impact" onClick="{{ goImpact }}">Impact</a>
       <a class="{{ cReflection }}" href="#reflection" onClick="{{ goReflection }}">Reflection</a>
     </nav>
@@ -192,17 +194,17 @@ ol.plain li::marker{color:#d9541e;font-weight:700}
     <p>Brainwonders faces the challenge of bridging the gap between students, parents, and career counsellors by providing a seamless, data-driven career guidance experience.</p>
     <div class="hl">The lack of a unified platform leads to inefficient decision-making, limited access to personalised insights, and operational inefficiencies for counsellors and franchise owners.</div>
     <p>The Career Hub aims to streamline career planning by integrating expert recommendations, enhancing user engagement, and improving business scalability through an intuitive, centralised platform that optimises the career counselling process.</p>
-    <h3>Double Diamond process</h3>
+    <h3>Design thinking process</h3>
     <div class="steps">
-      <div class="step"><b class="dot">01</b><i class="mode">Diverge</i><span>Discover</span></div>
-      <div class="step"><b class="dot">02</b><i class="mode">Converge</i><span>Define</span></div>
-      <div class="step"><b class="dot">03</b><i class="mode">Diverge</i><span>Develop</span></div>
-      <div class="step"><b class="dot">04</b><i class="mode">Converge</i><span>Deliver</span></div>
-      <div class="step"><b class="dot">05</b><i class="mode">Validate</i><span>Test &amp; validate</span></div>
+      <div class="step"><b class="dot">01</b><i class="mode">Understand</i><span>Empathise</span></div>
+      <div class="step"><b class="dot">02</b><i class="mode">Frame</i><span>Define</span></div>
+      <div class="step"><b class="dot">03</b><i class="mode">Explore</i><span>Ideate</span></div>
+      <div class="step"><b class="dot">04</b><i class="mode">Build</i><span>Prototype</span></div>
+      <div class="step"><b class="dot">05</b><i class="mode">Validate</i><span>Test</span></div>
     </div>
-    <p class="dd-cap">Double Diamond: explore widely, then focus on the right problem and solution.</p>
+    <p class="dd-cap">Design thinking: understand people first, frame the right problem, then ideate, prototype and test, looping back as we learn.</p>
 
-    <p class="eyebrow">Phase 1 · Discover</p>
+    <p class="eyebrow">Phase 1 · Empathise</p>
     <h2 class="sec" id="research">Research</h2>
     <h3>Secondary research</h3>
     <p>We conducted secondary research to understand the career counselling domain: how it functions, its operational models, and user needs. We also performed a competitive analysis to identify market trends, user expectations, and potential gaps.</p>
@@ -256,7 +258,7 @@ ol.plain li::marker{color:#d9541e;font-weight:700}
     <p class="cap">Mind mapping for counsellors</p>
 
     <p class="eyebrow">Phase 2 · Define</p>
-    <h2 class="sec" id="decisions">2. Define &amp; Ideate</h2>
+    <h2 class="sec" id="decisions">Point of view &amp; problem framing</h2>
     <h3>POV &amp; HMW Methods</h3>
     <p>We formulated problem statements using the POV method based on mapped insights and applied the HMW approach to explore solutions. These POVs were shared with in-house counselors to understand their solutions, ensuring a seamless web and mobile experience aligned with user needs.</p>
     
@@ -289,7 +291,9 @@ ol.plain li::marker{color:#d9541e;font-weight:700}
     <li>HMW <b>develop an efficient solution to map recommended careers based on assessment results</b> to eliminate the time-consuming and inefficient manual curation of career and college lists?</li>
     </ol>
 
-    <p>After setting these HMW statements, we reached the conclusion of creating the following solutions:</p>
+    <p class="eyebrow">Phase 3 · Ideate</p>
+    <h2 class="sec" id="ideate">Solution ideas</h2>
+    <p>With these HMW statements as prompts, we generated ideas and converged on the following solutions:</p>
 
     <h3>Career Guidance Ecosystem: Web &amp; Mobile Solutions</h3>
     <ol class="plain">
@@ -298,8 +302,8 @@ ol.plain li::marker{color:#d9541e;font-weight:700}
       <li><b>Counsellor Web Portal:</b> a web-based dashboard for career counsellors to manage clients efficiently. Counsellors can add new customers, view digital reports, and generate tailored recommendations for careers, courses, and colleges based on assessment results.</li>
     </ol>
 
-    <p class="eyebrow">Phase 3 · Develop</p>
-    <h2 class="sec" id="solution">3. Prototype</h2>
+    <p class="eyebrow">Phase 4 · Prototype</p>
+    <h2 class="sec" id="solution">Prototype</h2>
     <p>To design the Career Hub web and mobile portal, we began with Information Architecture (IA) to map out the content structure for each page and section. We also created user flows for both web and mobile applications, tailored to different user personas.</p>
     <p>Our initial ideation involved paper sketches and wall doodles, allowing us to refine key information and interactions. We then transitioned to low-fidelity (lo-fi) wireframes and developed an interactive prototype.</p>
     <p class="lead">Note: due to the loss of an old system, some of the early wireframes and ideation materials were not preserved.</p>
@@ -351,7 +355,7 @@ ol.plain li::marker{color:#d9541e;font-weight:700}
 
 
 
-    <p class="eyebrow">Phase 4 · Deliver</p>
+    <p class="eyebrow">Phase 5 · Test</p>
     <h2 class="sec" id="impact">Impact</h2>
     <p class="lead">Key accomplishments from the launch of the Career Hub:</p>
     <div class="outcomes">
@@ -418,7 +422,7 @@ class Component extends DCLogic {
     this._seen = {};
   }
   componentDidMount() {
-    this._ids = ['overview', 'problem', 'research', 'decisions', 'solution', 'scalability', 'impact', 'reflection'];
+    this._ids = ['overview', 'problem', 'research', 'decisions', 'ideate', 'solution', 'scalability', 'impact', 'reflection'];
     if (typeof IntersectionObserver === 'undefined') return;
     this._io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { this._seen[e.target.id] = e.isIntersecting; });
@@ -451,6 +455,7 @@ class Component extends DCLogic {
       cProblem: c('problem'),
       cResearch: c('research'),
       cDecisions: c('decisions'),
+      cIdeate: c('ideate'),
       cSolution: c('solution'),
       cScalability: c('scalability'),
       cImpact: c('impact'),
@@ -459,6 +464,7 @@ class Component extends DCLogic {
       goProblem: this.go('problem'),
       goResearch: this.go('research'),
       goDecisions: this.go('decisions'),
+      goIdeate: this.go('ideate'),
       goSolution: this.go('solution'),
       goScalability: this.go('scalability'),
       goImpact: this.go('impact'),
